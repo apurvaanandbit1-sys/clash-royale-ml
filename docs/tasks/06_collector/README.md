@@ -1,0 +1,1 @@
+# Task Area: 06 Collector\n\nDescription: Royale API scraper, battle records downloader, and collector scheduling.\n

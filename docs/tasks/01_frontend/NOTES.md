@@ -1,0 +1,1 @@
+# Notes & References - 01_Frontend\n\nPlace specifications, key links, and developmental notes in this file.\n

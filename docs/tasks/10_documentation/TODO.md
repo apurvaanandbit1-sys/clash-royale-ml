@@ -1,0 +1,1 @@
+# TODO Checklist for 10_Documentation\n\n- [ ] Initial requirements drafting\n- [ ] Design alignment\n- [ ] Implement prototype\n- [ ] Add unit tests\n- [ ] Code review & approval\n

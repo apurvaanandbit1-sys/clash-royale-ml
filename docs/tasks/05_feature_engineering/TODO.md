@@ -1,0 +1,1 @@
+# TODO Checklist for 05_Feature_Engineering\n\n- [ ] Initial requirements drafting\n- [ ] Design alignment\n- [ ] Implement prototype\n- [ ] Add unit tests\n- [ ] Code review & approval\n

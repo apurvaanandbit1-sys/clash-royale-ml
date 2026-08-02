@@ -1,0 +1,1 @@
+# Task Area: 00 Repository\n\nDescription: Repository structure, automation scripts, and workspace initialization.\n
