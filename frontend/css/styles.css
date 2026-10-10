@@ -1,0 +1,430 @@
+/* ==========================================================================
+   Clash Royale Matchup Predictor — Clash Royale-Themed Modern UI
+   Features: King Blue, Enemy Red, Trophy Gold, Elixir Magenta, Shard Violet
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
+
+:root {
+  /* Clash Royale Iconic Palette */
+  --cr-blue: #1d4ed8;
+  --cr-blue-light: #3b82f6;
+  --cr-blue-glow: rgba(29, 78, 216, 0.25);
+  
+  --cr-red: #dc2626;
+  --cr-red-light: #ef4444;
+  --cr-red-glow: rgba(220, 38, 38, 0.25);
+  
+  --cr-gold: #f59e0b;
+  --cr-gold-light: #fbbf24;
+  --cr-gold-dark: #b45309;
+  --cr-gold-glow: rgba(245, 158, 11, 0.35);
+
+  --cr-elixir: #d946ef;
+  --cr-elixir-dark: #a21caf;
+  
+  --cr-evo: #9333ea;
+  --cr-evo-dark: #6b21a8;
+  --cr-evo-glow: rgba(147, 51, 234, 0.4);
+
+  /* Light Arena Warm Parchment Theme */
+  --bg-page: #f8f5ee;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1ede3;
+  --border-subtle: #e3dcce;
+  --border-card: #d9d1c0;
+  
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+
+  /* Rarity Colors */
+  --rarity-common: #38bdf8;
+  --rarity-rare: #f97316;
+  --rarity-epic: #a855f7;
+  --rarity-legendary: #eab308;
+  --rarity-champion: #f59e0b;
+
+  --font-royale: 'Lilita One', cursive, system-ui;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(239, 68, 68, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.02) 0%, transparent 60%);
+}
+
+.font-royale {
+  font-family: var(--font-royale);
+  letter-spacing: 0.02em;
+}
+
+/* Slim Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Deck Cards & Active Borders
+   ========================================================================== */
+.deck-card-container {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.deck-card-container.player-active {
+  border-color: var(--cr-blue) !important;
+  box-shadow: 0 0 0 3px var(--cr-blue-glow), 0 8px 24px rgba(29, 78, 216, 0.1) !important;
+}
+
+.deck-card-container.opponent-active {
+  border-color: var(--cr-red) !important;
+  box-shadow: 0 0 0 3px var(--cr-red-glow), 0 8px 24px rgba(220, 38, 38, 0.1) !important;
+}
+
+/* ==========================================================================
+   Horizontal 8-Card Slot Grid
+   ========================================================================== */
+.card-slot {
+  height: 84px;
+  background: var(--bg-subtle);
+  border: 1.5px dashed var(--border-card);
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.card-slot:hover {
+  border-color: #94a3b8;
+  background: #e8e2d4;
+  transform: translateY(-2px);
+}
+
+.card-slot.empty-slot .slot-placeholder {
+  color: #94a3b8;
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Evolution Slots (Slots 1 & 2) */
+.card-slot.evo-slot {
+  background: #f5f0fa;
+  border: 1.5px dashed #c084fc;
+}
+
+.card-slot.evo-slot::before {
+  content: '💎 EVO';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  font-family: var(--font-royale);
+  font-size: 0.58rem;
+  font-weight: 900;
+  color: #7e22ce;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1px 4px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.card-slot.evo-slot.is-evolved {
+  border: 2px solid #9333ea !important;
+  box-shadow: 0 0 12px var(--cr-evo-glow), inset 0 0 8px rgba(147, 51, 234, 0.15) !important;
+}
+
+/* Filled Card Slot */
+.card-slot.filled-slot {
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-slot.filled-slot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.card-slot.filled-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+/* Rarity Borders on Filled Slots */
+.card-slot[data-rarity="rare"] { border-color: var(--rarity-rare); }
+.card-slot[data-rarity="epic"] { border-color: var(--rarity-epic); }
+.card-slot[data-rarity="legendary"] { border-color: var(--rarity-legendary); }
+.card-slot[data-rarity="champion"] { border-color: var(--rarity-champion); }
+
+/* Clash Royale Elixir Badge */
+.card-slot .card-elixir-badge,
+.library-card .card-elixir-badge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: linear-gradient(135deg, #d946ef 0%, #a21caf 100%);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-family: var(--font-royale);
+  font-size: 0.68rem;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Unequip Cross on Hover */
+.card-slot.filled-slot .remove-hint {
+  position: absolute;
+  inset: 0;
+  background: rgba(220, 38, 38, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: var(--font-royale);
+  font-size: 1.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  border-radius: 9px;
+  z-index: 6;
+}
+
+.card-slot.filled-slot:hover .remove-hint {
+  opacity: 1;
+}
+
+/* Evolution Toggle Button on Slot */
+.evo-toggle-btn {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+  border: 1px solid #f3e8ff;
+  color: #ffffff;
+  font-family: var(--font-royale);
+  font-size: 0.58rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  transition: all 0.12s ease;
+}
+
+.evo-toggle-btn:hover {
+  filter: brightness(1.15);
+  transform: translateX(-50%) scale(1.05);
+}
+
+.evo-toggle-btn.evo-off {
+  background: #f1ede3;
+  border-color: #cbd5e1;
+  color: #64748b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   Card Library (Picker) Grid
+   ========================================================================== */
+.library-card {
+  height: 72px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-card);
+  border-radius: 9px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.library-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.library-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+/* Rarity Card Borders in Library */
+.library-card[data-rarity="common"] { border-color: var(--rarity-common); }
+.library-card[data-rarity="rare"] { border-color: var(--rarity-rare); }
+.library-card[data-rarity="epic"] { border-color: var(--rarity-epic); }
+.library-card[data-rarity="legendary"] { border-color: var(--rarity-legendary); }
+.library-card[data-rarity="champion"] { border-color: var(--rarity-champion); }
+
+/* Shard Badge in Library */
+.library-card .evo-badge-indicator {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, #c084fc 0%, #7e22ce 100%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 5px rgba(147, 51, 234, 0.8);
+  z-index: 5;
+}
+
+/* Equipped in Current Active Deck */
+.library-card.in-active-deck {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.4) !important;
+}
+
+.library-card.in-active-deck::after {
+  content: '✓';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-family: var(--font-royale);
+  font-size: 0.65rem;
+  color: #ffffff;
+  background: #16a34a;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  z-index: 6;
+}
+
+/* ==========================================================================
+   Clash Royale 3D Golden Battle Button
+   ========================================================================== */
+.btn-cr-battle {
+  font-family: var(--font-royale);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 60%, #d97706 100%);
+  color: #451a03;
+  border-top: 1px solid #fef08a;
+  border-left: 1px solid #fcd34d;
+  border-right: 1px solid #fcd34d;
+  border-bottom: 4px solid #b45309;
+  border-radius: 14px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.1s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-cr-battle:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 60%, #d97706 100%);
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-cr-battle:active:not(:disabled) {
+  border-bottom: 1px solid #b45309;
+  transform: translateY(3px);
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+.btn-cr-battle:disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  border-bottom: 4px solid #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   Prediction Section Animations & Result Badges
+   ========================================================================== */
+#prediction-section.visible {
+  display: block !important;
+  animation: slideInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.verdict-strongly-favored { 
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+  color: #ffffff; 
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3); 
+}
+.verdict-slightly-favored { 
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+  color: #ffffff; 
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3); 
+}
+.verdict-even { 
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
+  color: #ffffff; 
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3); 
+}
+.verdict-slightly-unfavored { 
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); 
+  color: #ffffff; 
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3); 
+}
+.verdict-strongly-unfavored { 
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); 
+  color: #ffffff; 
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3); 
+}
+
+/* Loading Overlay */
+#loading-overlay.visible {
+  display: flex !important;
+}

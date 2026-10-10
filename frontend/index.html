@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Royale Matchup AI — Clash Royale Deck Matchup Predictor</title>
+  
+  <!-- Google Fonts: Lilita One (Clash Royale arcade font) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crBlue: '#1d4ed8',
+            crBlueLight: '#3b82f6',
+            crRed: '#dc2626',
+            crRedLight: '#ef4444',
+            crGold: '#f59e0b',
+            crGoldLight: '#fbbf24',
+            crGoldDark: '#b45309',
+            crElixir: '#d946ef',
+            crEvo: '#9333ea',
+            arenaBg: '#f8f5ee',
+            arenaCard: '#ffffff',
+            arenaBorder: '#e2dacf',
+            arenaSubtle: '#f1ede3',
+            arenaText: '#1e293b',
+            arenaMuted: '#64748b'
+          },
+          fontFamily: {
+            royale: ['"Lilita One"', 'cursive', 'system-ui'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Clash Royale Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-arenaBg text-arenaText font-sans min-h-screen flex flex-col antialiased selection:bg-crGold selection:text-white">
+
+  <!-- Loading Spinner Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden z-50 flex-col items-center justify-center gap-3">
+    <div class="w-12 h-12 border-4 border-crGold/30 border-t-crGold rounded-full animate-spin"></div>
+    <span class="font-royale text-white text-lg tracking-wider drop-shadow-md">SIMULATING ARENA BATTLE...</span>
+  </div>
+
+  <!-- Clash Royale-Themed Header -->
+  <header class="border-b-2 border-crGold/40 bg-white/95 backdrop-blur-md sticky top-0 z-40 px-4 py-2.5 shadow-sm">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <!-- Logo & Game Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-600 border-2 border-amber-200 shadow-md flex items-center justify-center text-xl shrink-0">
+          👑
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h1 class="font-royale text-xl md:text-2xl text-slate-800 tracking-wide uppercase drop-shadow-sm">
+              Royale Matchup AI
+            </h1>
+            <span class="font-royale text-[10px] uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-amber-950 font-black px-2 py-0.5 rounded-full border border-amber-300 shadow-sm">
+              Deep Sets v1.0
+            </span>
+          </div>
+          <span class="text-[11px] font-semibold text-slate-500">
+            Intrinsic 8v8 Deck Probability Engine · 100K High-Ladder Battles
+          </span>
+        </div>
+      </div>
+
+      <!-- Header Actions: Coach Bot & Engine Badge -->
+      <div class="flex items-center gap-2.5">
+        <button id="open-coach-btn" class="font-royale text-xs sm:text-sm bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 active:scale-95 text-amber-950 font-black px-3.5 py-1.5 rounded-xl border border-amber-300 shadow-md flex items-center gap-1.5 transition-all cursor-pointer" title="Ask Coach Royale about card feasibility, swaps, and counters">
+          <span>💬</span>
+          <span>DECK COACH</span>
+          <span class="text-[10px] bg-amber-600/20 px-1.5 py-0.5 rounded-full uppercase">AI Guide</span>
+        </button>
+
+        <div class="hidden md:flex items-center gap-2 text-xs font-bold bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-xl shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Hybrid Engine</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 md:py-6 flex flex-col gap-4 flex-1">
+
+    <!-- Quick Meta Matchups Shortcuts Bar -->
+    <div class="bg-white/80 border border-slate-200 rounded-xl p-2.5 shadow-sm flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-1.5 font-royale text-xs text-slate-700">
+        <span class="text-amber-500 text-base">⚡</span>
+        <span class="uppercase tracking-wide">Quick Famous Matchups:</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="quick-rivalries-bar">
+        <button class="quick-rivalry-btn font-royale text-[11px] bg-slate-100 hover:bg-amber-100 hover:border-amber-300 border border-slate-200 text-slate-800 px-2.5 py-1 rounded-lg transition-all" data-p1="hog_2_6_classic" data-p2="classic_log_bait">
+          ⚔️ Hog 2.6 vs Log Bait
+        </button>
+        <button class="quick-rivalry-btn font-royale text-[11px] bg-slate-100 hover:bg-amber-100 hover:border-amber-300 border border-slate-200 text-slate-800 px-2.5 py-1 rounded-lg transition-all" data-p1="pekka_bridge_spam_classic" data-p2="golem_night_witch_classic">
+          ⚔️ Pekka BS vs Golem
+        </button>
+        <button class="quick-rivalry-btn font-royale text-[11px] bg-slate-100 hover:bg-amber-100 hover:border-amber-300 border border-slate-200 text-slate-800 px-2.5 py-1 rounded-lg transition-all" data-p1="lavaloon_classic" data-p2="hog_2_6_classic">
+          ⚔️ LavaLoon vs 2.6 Hog
+        </button>
+        <button class="quick-rivalry-btn font-royale text-[11px] bg-slate-100 hover:bg-amber-100 hover:border-amber-300 border border-slate-200 text-slate-800 px-2.5 py-1 rounded-lg transition-all" data-p1="recruits_hogs_fireball_bait" data-p2="splashyard_classic">
+          ⚔️ Recruits Hogs vs Splashyard
+        </button>
+      </div>
+    </div>
+
+    <!-- Arena Section: Player Deck & Opponent Deck -->
+    <section class="flex flex-col gap-3">
+      
+      <!-- ========================================== -->
+      <!-- 1. YOUR DECK (KING BLUE) WRAPPER           -->
+      <!-- ========================================== -->
+      <div class="flex flex-col gap-2" id="player-deck-wrapper">
+        <div id="player-deck-card" class="deck-card-container bg-white border-2 border-crBlue rounded-2xl p-3.5 shadow-md cursor-pointer transition-all">
+          <div class="flex items-center justify-between mb-2.5 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-royale bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs px-3.5 py-1 rounded-xl shadow-sm flex items-center gap-1.5 border border-blue-400/40">
+                <span>🛡️</span>
+                <span>YOUR DECK (BLUE KING)</span>
+              </span>
+              <span id="player-status-badge" class="font-royale text-[11px] bg-blue-100 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full transition-all">
+                CURRENTLY EDITING
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <!-- Famous Deck Preset Dropdown -->
+              <select id="player-preset-select" class="preset-dropdown font-royale text-xs bg-blue-50 hover:bg-blue-100 border border-blue-300 text-blue-900 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer shadow-sm transition-all" title="Load a famous meta archetype deck">
+                <option value="" disabled selected>⚡ Famous Decks...</option>
+              </select>
+
+              <!-- Elixir Average Display -->
+              <div class="flex items-center gap-1.5 bg-fuchsia-50 border border-fuchsia-200 px-3 py-0.5 rounded-full text-xs font-black text-fuchsia-800 shadow-sm" title="Average Elixir Cost">
+                <span class="text-sm">💧</span>
+                <span id="player-elixir-val" class="font-royale text-sm">0.0</span>
+                <span class="text-[10px] text-fuchsia-600 font-bold uppercase">Avg</span>
+              </div>
+              <button id="player-clear-btn" class="font-bold text-xs text-slate-500 hover:text-red-600 bg-slate-100 hover:bg-red-50 border border-slate-200 hover:border-red-200 px-2.5 py-1 rounded-lg transition-all">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 Horizontal Card Slots -->
+          <div id="player-slots-row" class="grid grid-cols-8 gap-2 w-full">
+            <div class="card-slot evo-slot empty-slot" data-index="0"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot evo-slot empty-slot" data-index="1"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="2"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="3"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="4"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="5"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="6"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="7"><span class="slot-placeholder">+</span></div>
+          </div>
+        </div>
+
+        <!-- Dock where card picker is attached when Your Deck is active -->
+        <div id="player-picker-dock"></div>
+      </div>
+
+      <!-- Action Button Area (Big 3D Golden Clash Royale Battle Button) -->
+      <div class="flex justify-center py-1">
+        <button id="battle-btn" disabled class="btn-cr-battle px-10 py-3 w-full max-w-xs shadow-md">
+          <span class="text-xl">⚔️</span>
+          <span>BATTLE MATCHUP</span>
+        </button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 2. OPPONENT DECK (KING RED) WRAPPER        -->
+      <!-- ========================================== -->
+      <div class="flex flex-col gap-2" id="opponent-deck-wrapper">
+        <div id="opponent-deck-card" class="deck-card-container bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm cursor-pointer hover:border-crRed/60 transition-all">
+          <div class="flex items-center justify-between mb-2.5 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-royale bg-gradient-to-r from-red-600 to-rose-700 text-white text-xs px-3.5 py-1 rounded-xl shadow-sm flex items-center gap-1.5 border border-red-400/40">
+                <span>⚔️</span>
+                <span>OPPONENT DECK (RED KING)</span>
+              </span>
+              <span id="opponent-status-badge" class="font-royale text-[11px] bg-slate-100 text-slate-600 border border-slate-200 px-2.5 py-0.5 rounded-full transition-all">
+                CLICK TO EDIT
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <!-- Famous Deck Preset Dropdown -->
+              <select id="opponent-preset-select" class="preset-dropdown font-royale text-xs bg-red-50 hover:bg-red-100 border border-red-300 text-red-900 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-red-400 cursor-pointer shadow-sm transition-all" title="Load a famous meta archetype deck">
+                <option value="" disabled selected>⚡ Famous Decks...</option>
+              </select>
+
+              <!-- Elixir Average Display -->
+              <div class="flex items-center gap-1.5 bg-fuchsia-50 border border-fuchsia-200 px-3 py-0.5 rounded-full text-xs font-black text-fuchsia-800 shadow-sm" title="Average Elixir Cost">
+                <span class="text-sm">💧</span>
+                <span id="opponent-elixir-val" class="font-royale text-sm">0.0</span>
+                <span class="text-[10px] text-fuchsia-600 font-bold uppercase">Avg</span>
+              </div>
+              <button id="opponent-clear-btn" class="font-bold text-xs text-slate-500 hover:text-red-600 bg-slate-100 hover:bg-red-50 border border-slate-200 hover:border-red-200 px-2.5 py-1 rounded-lg transition-all">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 Horizontal Card Slots -->
+          <div id="opponent-slots-row" class="grid grid-cols-8 gap-2 w-full">
+            <div class="card-slot evo-slot empty-slot" data-index="0"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot evo-slot empty-slot" data-index="1"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="2"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="3"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="4"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="5"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="6"><span class="slot-placeholder">+</span></div>
+            <div class="card-slot empty-slot" data-index="7"><span class="slot-placeholder">+</span></div>
+          </div>
+        </div>
+
+        <!-- Dock where card picker is attached when Opponent Deck is active -->
+        <div id="opponent-picker-dock"></div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PREDICTION BREAKDOWN CARD                  -->
+    <!-- ========================================== -->
+    <section id="prediction-section" class="bg-white border-2 border-crGold/60 rounded-2xl p-4 md:p-5 shadow-lg hidden transition-all">
+      <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-2.5">
+        <h2 class="font-royale text-lg md:text-xl text-slate-800 flex items-center gap-2">
+          <span class="text-xl">🏆</span>
+          <span>ARENA MATCHUP SIMULATION</span>
+        </h2>
+        <span id="result-verdict" class="font-royale text-xs px-3.5 py-1 rounded-full text-white shadow-sm">
+          Decisively Favored
+        </span>
+      </div>
+
+      <!-- Dual Split Blue vs Red Clash Bar -->
+      <div class="flex flex-col gap-2 mb-4">
+        <div class="flex justify-between items-center font-royale text-sm md:text-base">
+          <div class="flex items-center gap-1.5 text-crBlue font-black">
+            <span>👑</span>
+            <span id="meter-p1-text">YOUR WIN CHANCE: 50.0%</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-crRed font-black">
+            <span id="meter-p2-text">OPPONENT: 50.0%</span>
+            <span>💀</span>
+          </div>
+        </div>
+        
+        <!-- Heavy 3D Royale Clash Meter -->
+        <div class="h-6 w-full bg-slate-200 rounded-full p-1 border border-slate-300 shadow-inner flex overflow-hidden">
+          <div id="meter-p1-fill" class="h-full bg-gradient-to-r from-blue-700 to-blue-500 rounded-l-full transition-all duration-700 ease-out shadow-sm flex items-center justify-start pl-2 text-[11px] font-royale text-white overflow-hidden" style="width: 50%;">
+            BLUE
+          </div>
+          <div id="meter-p2-fill" class="h-full bg-gradient-to-r from-red-500 to-red-700 rounded-r-full transition-all duration-700 ease-out shadow-sm flex items-center justify-end pr-2 text-[11px] font-royale text-white overflow-hidden" style="width: 50%;">
+            RED
+          </div>
+        </div>
+      </div>
+
+      <!-- Emote / Insights Commentary Box -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-start gap-3.5 shadow-sm">
+        <div id="commentary-emote" class="w-12 h-12 bg-white rounded-xl border border-slate-200 shadow-sm flex items-center justify-center text-3xl shrink-0">
+          👑
+        </div>
+        <div class="flex flex-col">
+          <div id="commentary-message" class="text-xs md:text-sm text-slate-800 font-bold leading-relaxed">
+            Select 8 cards for both decks to begin!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PORTABLE DOCKABLE CARD PICKER COMPONENT    -->
+    <!-- ========================================== -->
+    <section id="card-picker-section" class="bg-white border-2 border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-crBlue animate-pulse" id="picker-dot"></span>
+          <span id="picker-target-title" class="font-royale text-sm uppercase tracking-wide text-crBlue">
+            ADDING CARDS TO: YOUR DECK (BLUE KING)
+          </span>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">
+          Click card to add · Click again to unequip · Slots 1 & 2 support Evolutions
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <!-- Search Input -->
+        <div class="relative flex-1 min-w-[180px] max-w-xs">
+          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          <input type="text" id="search-input" placeholder="Search card name..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-800 font-medium placeholder-slate-400 focus:outline-none focus:border-crBlue focus:bg-white transition-all shadow-inner">
+        </div>
+        
+        <!-- Authentic Clash Royale Rarity Filter Pills -->
+        <div id="rarity-pills" class="flex flex-wrap gap-1.5">
+          <button class="rarity-pill active font-royale text-xs px-3 py-1 rounded-full bg-slate-800 text-white shadow-sm transition-all" data-rarity="all">All</button>
+          <button class="rarity-pill font-royale text-xs px-3 py-1 rounded-full bg-sky-500 hover:bg-sky-600 text-white shadow-sm transition-all" data-rarity="common">Common</button>
+          <button class="rarity-pill font-royale text-xs px-3 py-1 rounded-full bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition-all" data-rarity="rare">Rare</button>
+          <button class="rarity-pill font-royale text-xs px-3 py-1 rounded-full bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition-all" data-rarity="epic">Epic</button>
+          <button class="rarity-pill font-royale text-xs px-3 py-1 rounded-full bg-amber-500 hover:bg-amber-600 text-white border border-amber-300 shadow-sm transition-all" data-rarity="legendary">Legendary</button>
+          <button class="rarity-pill font-royale text-xs px-3 py-1 rounded-full bg-yellow-400 hover:bg-yellow-500 text-yellow-950 border border-yellow-300 shadow-sm transition-all" data-rarity="champion">Champion</button>
+        </div>
+      </div>
+
+      <!-- Compact 122 Cards Library Grid -->
+      <div id="library-grid" class="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2 max-h-64 overflow-y-auto pr-1 p-1 bg-slate-50/70 rounded-xl border border-slate-200">
+        <!-- Injected dynamically via app.js -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- COACH ROYALE CHATBOT MODAL (AI GUIDE)     -->
+    <!-- ========================================== -->
+    <div id="coach-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+      <div id="coach-card" class="bg-white border-2 border-crGold w-full max-w-xl rounded-2xl shadow-2xl flex flex-col max-h-[88vh] overflow-hidden">
+        
+        <!-- Coach Header -->
+        <div class="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-amber-950 p-3.5 flex items-center justify-between shadow-sm border-b border-amber-600/30">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 bg-white/90 rounded-xl shadow-sm flex items-center justify-center text-xl shrink-0">
+              👑
+            </div>
+            <div>
+              <h3 class="font-royale text-base md:text-lg text-amber-950 tracking-wide uppercase leading-tight">
+                Coach Royale — Deck Guide
+              </h3>
+              <p class="text-[11px] font-bold text-amber-950/80">
+                Zero-Cost Tactical Coach · Feasibility, Swaps & Counters
+              </p>
+            </div>
+          </div>
+          <button id="close-coach-btn" class="w-8 h-8 rounded-lg bg-black/10 hover:bg-black/20 text-amber-950 font-black flex items-center justify-center transition-all cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Active Deck Mini Bar (Context indicator) -->
+        <div class="bg-slate-100 border-b border-slate-200 px-3.5 py-2 flex items-center justify-between flex-wrap gap-1.5">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Your Deck:</span>
+            <div id="coach-deck-preview" class="flex items-center gap-1">
+              <!-- 8 mini card chips injected dynamically -->
+            </div>
+          </div>
+          <div class="text-[11px] font-bold bg-fuchsia-100 text-fuchsia-800 px-2 py-0.5 rounded-full border border-fuchsia-200">
+            <span id="coach-elixir-val">0.0</span> avg 💧
+          </div>
+        </div>
+
+        <!-- Chat History -->
+        <div id="coach-chat-history" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/70 text-xs md:text-sm max-h-[50vh]">
+          <!-- Messages rendered here -->
+        </div>
+
+        <!-- Quick Strategy Chips -->
+        <div class="px-3.5 py-2 bg-slate-100/90 border-t border-slate-200 flex flex-wrap gap-1.5" id="coach-chips-container">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Chat Input Area -->
+        <form id="coach-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+          <input type="text" id="coach-input" placeholder="Ask e.g. 'Is using Arrows feasible?' or 'How do I counter Mega Knight?'..." class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs md:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-crGold focus:bg-white transition-all shadow-inner">
+          <button type="submit" id="coach-send-btn" class="font-royale text-xs md:text-sm bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950 font-black px-4 py-2 rounded-xl border border-amber-300 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer">
+            <span>ASK</span>
+            <span>⚔️</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

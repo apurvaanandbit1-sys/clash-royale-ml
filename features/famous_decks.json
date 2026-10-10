@@ -1,0 +1,684 @@
+[
+  {
+    "id": "hog_2_6_classic",
+    "name": "Hog 2.6 Cycle",
+    "category": "Cycle",
+    "avg_elixir": 2.6,
+    "description": "The most legendary fast cycle deck in history. Master defense with Cannon + Musketeer, cycle rapid Hogs.",
+    "card_ids": [
+      26000010,
+      27000000,
+      26000021,
+      26000014,
+      26000038,
+      26000030,
+      28000000,
+      28000011
+    ],
+    "card_names": [
+      "Skeletons",
+      "Cannon",
+      "Hog Rider",
+      "Musketeer",
+      "Ice Golem",
+      "Ice Spirit",
+      "Fireball",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000010,
+      27000000
+    ]
+  },
+  {
+    "id": "hog_eq_firecracker",
+    "name": "Hog Earthquake (2.8)",
+    "category": "Cycle",
+    "avg_elixir": 2.6,
+    "description": "Modern top-ladder Hog variant. Earthquake decimates defensive buildings while Firecracker provides chip value.",
+    "card_ids": [
+      26000064,
+      26000000,
+      26000021,
+      26000010,
+      26000030,
+      27000006,
+      28000014,
+      28000011
+    ],
+    "card_names": [
+      "Firecracker",
+      "Knight",
+      "Hog Rider",
+      "Skeletons",
+      "Ice Spirit",
+      "Tesla",
+      "Earthquake",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000064,
+      26000000
+    ]
+  },
+  {
+    "id": "xbow_2_9_cycle",
+    "name": "2.9 X-Bow Cycle",
+    "category": "Siege",
+    "avg_elixir": 3.0,
+    "description": "High-skill siege lockdown deck. Protect the X-Bow with Tesla, Archers, and precise low-elixir defense.",
+    "card_ids": [
+      26000001,
+      26000000,
+      27000008,
+      27000006,
+      26000010,
+      26000030,
+      28000000,
+      28000011
+    ],
+    "card_names": [
+      "Archers",
+      "Knight",
+      "X-Bow",
+      "Tesla",
+      "Skeletons",
+      "Ice Spirit",
+      "Fireball",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000001,
+      26000000
+    ]
+  },
+  {
+    "id": "ice_bow_rocket",
+    "name": "Ice-Bow Rocket 3.5",
+    "category": "Siege",
+    "avg_elixir": 3.5,
+    "description": "Defensive turtle siege deck. Ice Wizard + Tornado provides an unbreakable defense, finishing towers with Rocket.",
+    "card_ids": [
+      26000000,
+      26000010,
+      27000008,
+      27000006,
+      26000023,
+      28000012,
+      28000003,
+      28000011
+    ],
+    "card_names": [
+      "Knight",
+      "Skeletons",
+      "X-Bow",
+      "Tesla",
+      "Ice Wizard",
+      "Tornado",
+      "Rocket",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000000,
+      26000010
+    ]
+  },
+  {
+    "id": "miner_poison_control",
+    "name": "Miner Poison 3.0",
+    "category": "Control",
+    "avg_elixir": 2.5,
+    "description": "Textbook chip control archetype. Consistent Miner tower damage paired with dense spell coverage.",
+    "card_ids": [
+      26000000,
+      26000010,
+      26000032,
+      28000009,
+      26000002,
+      26000030,
+      27000006,
+      28000011
+    ],
+    "card_names": [
+      "Knight",
+      "Skeletons",
+      "Miner",
+      "Poison",
+      "Goblins",
+      "Ice Spirit",
+      "Tesla",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000000,
+      26000010
+    ]
+  },
+  {
+    "id": "goblin_drill_cycle",
+    "name": "Goblin Drill 2.8 Cycle",
+    "category": "Cycle",
+    "avg_elixir": 2.4,
+    "description": "Fast tunneling pressure deck with Wall Breakers, cycling Goblin Drills directly onto enemy crown towers.",
+    "card_ids": [
+      26000013,
+      26000058,
+      27000013,
+      26000000,
+      26000010,
+      27000006,
+      26000031,
+      28000011
+    ],
+    "card_names": [
+      "Bomber",
+      "Wall Breakers",
+      "Goblin Drill",
+      "Knight",
+      "Skeletons",
+      "Tesla",
+      "Fire Spirit",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000013,
+      26000058
+    ]
+  },
+  {
+    "id": "royal_giant_fisherman",
+    "name": "Royal Giant Fisherman 3.0",
+    "category": "Cycle",
+    "avg_elixir": 3.0,
+    "description": "The Fisherman pulls PEKKAs and Mini PEKKAs away from the Royal Giant, clearing a direct path to the tower.",
+    "card_ids": [
+      26000024,
+      26000044,
+      26000061,
+      26000050,
+      26000084,
+      26000010,
+      28000000,
+      28000011
+    ],
+    "card_names": [
+      "Royal Giant",
+      "Hunter",
+      "Fisherman",
+      "Royal Ghost",
+      "Electro Spirit",
+      "Skeletons",
+      "Fireball",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000024,
+      26000044
+    ]
+  },
+  {
+    "id": "classic_log_bait",
+    "name": "Classic Log Bait 3.3",
+    "category": "Bait",
+    "avg_elixir": 3.2,
+    "description": "Forces out The Log with Princess and Goblin Gang, then punishes with Goblin Barrel and Rocket cycles.",
+    "card_ids": [
+      26000000,
+      28000004,
+      26000026,
+      26000041,
+      26000030,
+      27000003,
+      28000003,
+      28000011
+    ],
+    "card_names": [
+      "Knight",
+      "Goblin Barrel",
+      "Princess",
+      "Goblin Gang",
+      "Ice Spirit",
+      "Inferno Tower",
+      "Rocket",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000000,
+      28000004
+    ]
+  },
+  {
+    "id": "log_bait_valk_tesla",
+    "name": "Log Bait (Valk Tesla 3.1)",
+    "category": "Bait",
+    "avg_elixir": 3.2,
+    "description": "Sturdier Log Bait variant featuring Valkyrie for swarm clearing and Tesla for versatile air/ground defense.",
+    "card_ids": [
+      26000011,
+      28000004,
+      26000026,
+      26000041,
+      26000030,
+      27000006,
+      28000003,
+      28000011
+    ],
+    "card_names": [
+      "Valkyrie",
+      "Goblin Barrel",
+      "Princess",
+      "Goblin Gang",
+      "Ice Spirit",
+      "Tesla",
+      "Rocket",
+      "The Log"
+    ],
+    "evo_ids": [
+      26000011,
+      28000004
+    ]
+  },
+  {
+    "id": "recruits_hogs_fireball_bait",
+    "name": "Recruits Hogs (Fireball Bait)",
+    "category": "Bait",
+    "avg_elixir": 3.8,
+    "description": "Splits 6 Royal Recruits and Royal Hogs in dual lanes. Baits Fireball with Zappies and Flying Machine.",
+    "card_ids": [
+      26000047,
+      27000012,
+      26000059,
+      26000057,
+      26000052,
+      28000015,
+      28000001,
+      26000084
+    ],
+    "card_names": [
+      "Royal Recruits",
+      "Goblin Cage",
+      "Royal Hogs",
+      "Flying Machine",
+      "Zappies",
+      "Barbarian Barrel",
+      "Arrows",
+      "Electro Spirit"
+    ],
+    "evo_ids": [
+      26000047,
+      27000012
+    ]
+  },
+  {
+    "id": "mega_knight_zap_bait",
+    "name": "Mega Knight Zap Bait",
+    "category": "Bait",
+    "avg_elixir": 3.1,
+    "description": "Heavy dual-threat bait. Mega Knight crushes ground counterpushes while swarms exhaust small spells.",
+    "card_ids": [
+      26000055,
+      26000049,
+      28000004,
+      26000056,
+      26000032,
+      26000041,
+      26000019,
+      28000008
+    ],
+    "card_names": [
+      "Mega Knight",
+      "Bats",
+      "Goblin Barrel",
+      "Skeleton Barrel",
+      "Miner",
+      "Goblin Gang",
+      "Spear Goblins",
+      "Zap"
+    ],
+    "evo_ids": [
+      26000055,
+      26000049
+    ]
+  },
+  {
+    "id": "mortar_miner_bait",
+    "name": "Mortar Miner Bait 3.0",
+    "category": "Bait",
+    "avg_elixir": 3.1,
+    "description": "Versatile siege-bait hybrid. Uses Mortar for long-range chip and defense while Miner distracts enemy troops.",
+    "card_ids": [
+      27000002,
+      26000049,
+      26000032,
+      26000041,
+      26000019,
+      26000022,
+      28000000,
+      28000011
+    ],
+    "card_names": [
+      "Mortar",
+      "Bats",
+      "Miner",
+      "Goblin Gang",
+      "Spear Goblins",
+      "Minion Horde",
+      "Fireball",
+      "The Log"
+    ],
+    "evo_ids": [
+      27000002,
+      26000049
+    ]
+  },
+  {
+    "id": "pekka_bridge_spam_classic",
+    "name": "Pekka Bridge Spam",
+    "category": "Bridge Spam",
+    "avg_elixir": 3.9,
+    "description": "Punishes any opponent overcommitment with instantaneous bridge pressure from Battle Ram, Bandit, and Ghost.",
+    "card_ids": [
+      26000036,
+      28000008,
+      26000004,
+      26000046,
+      26000050,
+      26000042,
+      26000062,
+      28000009
+    ],
+    "card_names": [
+      "Battle Ram",
+      "Zap",
+      "P.E.K.K.A",
+      "Bandit",
+      "Royal Ghost",
+      "Electro Wizard",
+      "Magic Archer",
+      "Poison"
+    ],
+    "evo_ids": [
+      26000036,
+      28000008
+    ]
+  },
+  {
+    "id": "pekka_ram_rider_lightning",
+    "name": "Pekka Ram Rider Bolted",
+    "category": "Bridge Spam",
+    "avg_elixir": 4.1,
+    "description": "Ram Rider roots enemy defenders while Lightning obliterates defensive buildings and reset troops.",
+    "card_ids": [
+      26000036,
+      28000008,
+      26000004,
+      26000051,
+      26000046,
+      26000042,
+      28000007,
+      28000015
+    ],
+    "card_names": [
+      "Battle Ram",
+      "Zap",
+      "P.E.K.K.A",
+      "Ram Rider",
+      "Bandit",
+      "Electro Wizard",
+      "Lightning",
+      "Barbarian Barrel"
+    ],
+    "evo_ids": [
+      26000036,
+      28000008
+    ]
+  },
+  {
+    "id": "mega_knight_bridge_spam",
+    "name": "Mega Knight Wall Breakers",
+    "category": "Bridge Spam",
+    "avg_elixir": 3.2,
+    "description": "Aggressive bridge pressure archetype. Wall Breakers and Miner force split defenses while Mega Knight anchors counterattacks.",
+    "card_ids": [
+      26000055,
+      26000058,
+      26000046,
+      26000050,
+      26000032,
+      26000049,
+      28000008,
+      26000042
+    ],
+    "card_names": [
+      "Mega Knight",
+      "Wall Breakers",
+      "Bandit",
+      "Royal Ghost",
+      "Miner",
+      "Bats",
+      "Zap",
+      "Electro Wizard"
+    ],
+    "evo_ids": [
+      26000055,
+      26000058
+    ]
+  },
+  {
+    "id": "golem_night_witch_classic",
+    "name": "Golem Beatdown Classic",
+    "category": "Beatdown",
+    "avg_elixir": 4.6,
+    "description": "High-elixir unstoppable push. Absorbs early tower damage to build an overwhelming Golem + Night Witch + Lightning wave.",
+    "card_ids": [
+      26000015,
+      26000008,
+      26000009,
+      26000048,
+      26000039,
+      26000035,
+      28000012,
+      28000007
+    ],
+    "card_names": [
+      "Baby Dragon",
+      "Barbarians",
+      "Golem",
+      "Night Witch",
+      "Mega Minion",
+      "Lumberjack",
+      "Tornado",
+      "Lightning"
+    ],
+    "evo_ids": [
+      26000008,
+      26000015
+    ]
+  },
+  {
+    "id": "lavaloon_classic",
+    "name": "LavaLoon Classic 4.1",
+    "category": "Beatdown",
+    "avg_elixir": 4.0,
+    "description": "The quintessential aerial beatdown. Lava Hound tanks for the lethal Balloon while spells clear anti-air units.",
+    "card_ids": [
+      26000008,
+      28000008,
+      26000029,
+      26000006,
+      26000039,
+      26000005,
+      27000009,
+      28000000
+    ],
+    "card_names": [
+      "Barbarians",
+      "Zap",
+      "Lava Hound",
+      "Balloon",
+      "Mega Minion",
+      "Minions",
+      "Tombstone",
+      "Fireball"
+    ],
+    "evo_ids": [
+      26000008,
+      28000008
+    ]
+  },
+  {
+    "id": "electro_giant_tornado",
+    "name": "Electro Giant Lightning Nado",
+    "category": "Beatdown",
+    "avg_elixir": 3.9,
+    "description": "Electro Giant reflects damage to enemy troops while Tornado pulls defenders into his zap reflection radius.",
+    "card_ids": [
+      26000013,
+      27000000,
+      26000085,
+      28000007,
+      26000074,
+      26000015,
+      28000015,
+      28000012
+    ],
+    "card_names": [
+      "Bomber",
+      "Cannon",
+      "Electro Giant",
+      "Lightning",
+      "Golden Knight",
+      "Baby Dragon",
+      "Barbarian Barrel",
+      "Tornado"
+    ],
+    "evo_ids": [
+      26000013,
+      27000000
+    ]
+  },
+  {
+    "id": "giant_graveyard_beatdown",
+    "name": "Giant Graveyard Beatdown",
+    "category": "Beatdown",
+    "avg_elixir": 3.8,
+    "description": "Giant tanks tower shots at the bridge while Graveyard spawns swarms of skeletons directly onto the enemy tower.",
+    "card_ids": [
+      26000049,
+      26000014,
+      26000003,
+      28000010,
+      26000034,
+      26000048,
+      28000001,
+      28000017
+    ],
+    "card_names": [
+      "Bats",
+      "Musketeer",
+      "Giant",
+      "Graveyard",
+      "Bowler",
+      "Night Witch",
+      "Arrows",
+      "Giant Snowball"
+    ],
+    "evo_ids": [
+      26000049,
+      26000014
+    ]
+  },
+  {
+    "id": "goblin_giant_sparky",
+    "name": "Goblin Giant Sparky Rage",
+    "category": "Beatdown",
+    "avg_elixir": 3.9,
+    "description": "High-octane aggression. Sparky blast support behind Goblin Giant, amplified by Rage to wipe towers in seconds.",
+    "card_ids": [
+      28000008,
+      26000005,
+      26000060,
+      26000033,
+      26000018,
+      26000027,
+      26000042,
+      28000002
+    ],
+    "card_names": [
+      "Zap",
+      "Minions",
+      "Goblin Giant",
+      "Sparky",
+      "Mini P.E.K.K.A",
+      "Dark Prince",
+      "Electro Wizard",
+      "Rage"
+    ],
+    "evo_ids": [
+      28000008,
+      26000005
+    ]
+  },
+  {
+    "id": "splashyard_classic",
+    "name": "Splashyard (Graveyard Control)",
+    "category": "Control",
+    "avg_elixir": 3.1,
+    "description": "Top-tier defensive control. Ice Wizard + Baby Dragon + Tornado completely halts pushes, counter-attacking with Graveyard.",
+    "card_ids": [
+      26000000,
+      26000010,
+      28000010,
+      26000015,
+      26000023,
+      27000009,
+      28000009,
+      28000015
+    ],
+    "card_names": [
+      "Knight",
+      "Skeletons",
+      "Graveyard",
+      "Baby Dragon",
+      "Ice Wizard",
+      "Tombstone",
+      "Poison",
+      "Barbarian Barrel"
+    ],
+    "evo_ids": [
+      26000000,
+      26000010
+    ]
+  },
+  {
+    "id": "lumberloon_freeze",
+    "name": "LumberLoon Freeze 3.9",
+    "category": "Control",
+    "avg_elixir": 3.9,
+    "description": "Surprise burst archetype. Lumberjack dies leaving Rage for the Balloon, while Freeze paralyzes all tower defense.",
+    "card_ids": [
+      26000011,
+      28000008,
+      26000035,
+      26000006,
+      28000005,
+      26000034,
+      26000015,
+      28000012
+    ],
+    "card_names": [
+      "Valkyrie",
+      "Zap",
+      "Lumberjack",
+      "Balloon",
+      "Freeze",
+      "Bowler",
+      "Baby Dragon",
+      "Tornado"
+    ],
+    "evo_ids": [
+      26000011,
+      28000008
+    ]
+  }
+]

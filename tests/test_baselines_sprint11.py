@@ -28,10 +28,18 @@ class TestCRBaselineModels(unittest.TestCase):
             MajorityClassModel(),
             LogisticRegressionModel(max_iter=10),
             RandomForestModel(n_estimators=5, max_depth=3),
-            LightGBMModel(n_estimators=5, max_depth=3),
-            CatBoostModel(iterations=5, depth=3),
             MLPModel(max_iter=10)
         ]
+        try:
+            import lightgbm
+            models.append(LightGBMModel(n_estimators=5, max_depth=3))
+        except ImportError:
+            pass
+        try:
+            import catboost
+            models.append(CatBoostModel(iterations=5, depth=3))
+        except ImportError:
+            pass
 
         for model in models:
             model.fit(self.X_train, self.y_train)

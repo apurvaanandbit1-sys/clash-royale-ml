@@ -1,44 +1,42 @@
-# Environment
+# Environment & Secrets
 .env
+.env.*
 
-# Virtual environments
+# Virtual Environments
 .venv/
 venv/
+env/
 
-# Databases
-*.db
-data/
-
-# Python cache
+# Python Bytecode & Cache
 __pycache__/
 **/__pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Databases & Large Datasets
+data/
+*.db
+*.db-*
+*.sqlite3
+*.parquet
+
+# Model Checkpoints (Temporary experiment training folders)
+models/checkpoints/temp_*
+models/checkpoints/*.tmp
 
 # Logs
 *.log
+logs/
 
-# IDE
+# IDE & OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Temporary downloads
+# Scratch Downloads & Artifacts
 downloads/
-
-# Local reports
-project_inspection_report.pdf
-
-# Generated datasets
-*.parquet
-
-# Logs
-logs/
-
-# Personal project notes
-docs/project_handover_report.md
-
-# Local downloads
-downloads/
+*.pdf
