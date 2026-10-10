@@ -1,1 +1,0 @@
-# Task Area: 01 Frontend\n\nDescription: React client application setup, routing, state, and Deck AI aesthetics.\n

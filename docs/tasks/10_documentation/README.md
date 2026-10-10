@@ -1,1 +1,0 @@
-# Task Area: 10 Documentation\n\nDescription: System architecture guides, developer tutorials, and ADR maintenance.\n

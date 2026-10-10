@@ -1,14 +1,15 @@
-# Contributing to Clash Royale ML Matchup Predictor
+# Contributing & Feedback
 
-First off, thank you for considering contributing to this project!
+Hi there! 👋 I'm **Apurv Anand**, and this **Clash Royale Matchup Predictor** is a personal portfolio and research project I developed to explore deep learning architectures for card games—specifically permutation-invariant neural networks (Deep Sets) and un-confounding player skill differences.
 
-## How to Contribute
-1.  **Report Bugs**: Open an issue describing the bug, steps to reproduce, and environment details.
-2.  **Suggest Improvements**: Suggest enhancements, doc clarifications, or optimization tools.
-3.  **Pull Requests**:
-    *   Fork the repository and create your branch from `main`.
-    *   Make sure all unit tests pass:
-        ```bash
-        python -m unittest discover tests
-        ```
-    *   Adhere to a strict architecture freeze. Modifications to network layers, embedding pooling logic, or loss functions are not permitted.
+Because this repository serves as a showcase of my personal engineering work, I am currently maintaining and evolving the codebase independently rather than merging broad third-party feature pull requests.
+
+However, I **deeply welcome** questions, bug reports, and strategic discussions!
+
+### How You Can Engage:
+- **Found a bug or calculation issue?** Feel free to open a [GitHub Issue](https://github.com/apurvaanandbit1-sys/clash-royale-ml/issues) detailing the matchup or card behavior.
+- **Want to discuss the ML architecture or game balance?** Let's connect!
+  - **GitHub**: [@apurvaanandbit1-sys](https://github.com/apurvaanandbit1-sys)
+  - **Email**: [apurvaanandbit1@gmail.com](mailto:apurvaanandbit1@gmail.com)
+
+Thank you for checking out my work! ⚔️

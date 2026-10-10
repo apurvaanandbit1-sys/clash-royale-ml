@@ -122,7 +122,7 @@ This document lists every major engineering decision, implemented feature, rejec
 
 - **False Authorship Attribution in Report Headers**
   - **Why considered**: Automated report generation templates included "DeepMind Advanced Agentic Coding Team" in header credits.
-  - **What happened / why rejected**: Caught during code audit and updated across all repository markdown, paper, license, and script files to `[AUTHOR NAME]` to maintain strict authorship integrity.
+  - **What happened / why rejected**: Caught during code audit and updated across all repository markdown, paper, license, and script files to `Apurv Anand` to maintain strict authorship integrity.
   - **Status**: Corrected
 
 - **Seed-Reproducibility Discrepancy Between Analysis Scripts**

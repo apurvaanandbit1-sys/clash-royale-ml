@@ -1,6 +1,6 @@
 # Clash Royale Intrinsic Matchup Predictor: Final Technical Report
 
-**Authors**: [AUTHOR NAME]  
+**Author**: Apurv Anand  
 **Date**: July 18, 2026  
 **Status**: Project Complete & Validated
 

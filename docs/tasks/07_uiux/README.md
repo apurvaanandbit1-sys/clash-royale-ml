@@ -1,1 +1,0 @@
-# Task Area: 07 Uiux\n\nDescription: Mockups, wireframes, typography design, and component-wise styling guides.\n

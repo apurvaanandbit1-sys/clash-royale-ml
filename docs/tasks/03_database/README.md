@@ -1,1 +1,0 @@
-# Task Area: 03 Database\n\nDescription: SQLite integration, queries, database connection pools, and migration scripts.\n

@@ -362,7 +362,7 @@ This section details every design alternative, failed experiment, rejected propo
 
 ### 12. False Authorship Attribution Correction
 - **What Happened**: Early generated report drafts mistakenly included "DeepMind Advanced Agentic Coding Team" in header credits and PDF citations.
-- **Correction**: Identified during code audit and updated across all repository markdown, paper, license, and script files to `[AUTHOR NAME]` to maintain strict authorship integrity.
+- **Correction**: Identified during code audit and updated across all repository markdown, paper, license, and script files to `Apurv Anand` to maintain strict authorship integrity.
 
 ---
 

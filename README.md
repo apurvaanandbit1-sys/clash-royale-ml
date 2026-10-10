@@ -1,189 +1,132 @@
-# ⚔️ Clash Royale Intrinsic Matchup Predictor & Tactical AI Coach
+# ⚔️ Clash Royale Matchup Predictor & Tactical AI Coach
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-Inference-005CED.svg?logo=onnx&logoColor=white)](https://onnxruntime.ai/)
-[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+> An end-to-end Machine Learning system and interactive web app that predicts **intrinsic card-level win rates** in Clash Royale by un-confounding player skill, built with PyTorch, ONNX, FastAPI, and Tailwind CSS.
 
-An end-to-end Machine Learning system and interactive web application designed to isolate and predict **intrinsic card-level matchup win probabilities** ($P(A, B)$) between two 8-card Clash Royale decks under equal player skill, paired with **Coach Royale** — a zero-cost, offline tactical AI advisor for deck diagnostics and card synergies.
+**Developer:** **Apurv Anand** ([@apurvaanandbit1-sys](https://github.com/apurvaanandbit1-sys))  
+**Tech Stack:** Python 3.11+ • PyTorch • ONNX Runtime • FastAPI • Tailwind CSS • Docker  
+**Status:** Live & Production Ready (<5ms inference latency, 100% offline tactical coach)
 
 ---
 
-## 🌟 Key Features
+## 🎯 Why I Built This
 
-- **🎮 Interactive Clash Royale Arcade UI**:
-  - Full modern responsive web application styled with Tailwind CSS, custom Supercell-inspired fonts, and vibrant King Blue vs. King Red aesthetic.
-  - Interactive 115+ card library dock with real-time elixir cost calculations, search filtering, and Evolution slots.
-  - **Famous Meta Decks Dropdown**: 1-click loading for 22 iconic competitive archetypes (*Hog 2.6, 2.8 Hog EQ, Pekka Bridge Spam, Log Bait 3.3, LavaLoon, Golem Beatdown, SplashYard, Miner Poison, etc.*).
-  - 3D Gold Battle Button triggering instantaneous ONNX model inference (<5ms latency).
-- **🧠 Zero-Cost Offline Tactical AI Advisor ("Coach Royale")**:
-  - Embedded conversational strategy assistant for card swaps, counter analysis, and deck diagnostics.
-  - Operates **100% offline at $0 cost** with zero external API dependencies or paid LLM tokens, powered by tactical knowledge graphs and heuristic rule engines.
-- **🔬 Skill-Unconfounded Siamese Deep Learning Architecture**:
-  - **Deep Sets Permutation Invariance**: A deck is an unordered set of 8 cards; card order never impacts the prediction.
-  - **Skew-Symmetric Bradley-Terry Head**: Guarantees mathematical anti-symmetry ($P(A, B) = 1.0 - P(B, A)$) and self-identity ($P(A, A) \equiv 50.0\%$).
-  - **Skill Difference Decoupling**: Models player trophy differentials during training via an odd function $f(\Delta T)$ and eliminates it at inference ($\Delta T = 0$), revealing pure card-level advantages.
-  - **Hybrid Heuristic Constraint Layer**: Incorporates domain-specific safeguards for non-linear archetype boundaries (e.g., spirit oversaturation, zero-threat meme decks).
-- **🚀 Production-Ready & Ultra-Lightweight**:
-  - Exported to ONNX runtime (23 KB model artifact, <150MB memory footprint).
-  - Containerized with Docker and ready for 1-click deployment on Render, Hugging Face Spaces, or Railway.
+I play Clash Royale and love competitive strategy games. But whenever I looked at public stats sites (like RoyaleAPI), one major problem bothered me: **raw win rates are heavily confounded by player trophies and skill**.
+
+A top-tier Ultimate Champion player can win matches even with a troll deck, making weak decks look viable in aggregate stats. Conversely, average players often lose with mathematically superior decks. Standard models trained on match logs end up learning player trophy differences instead of pure card-level counters.
+
+I built this project to solve that:
+1. **Isolate Intrinsic Deck Advantage**: Measure the pure matchup advantage between two 8-card decks under strictly equal player skill.
+2. **Guarantee Mathematical Game Logic**: Ensure swapping deck order flips the probability ($P(A, B) = 1 - P(B, A)$) and mirror matches are exactly 50%.
+3. **Build an Arcade Web App & Strategy Coach**: An intuitive, fast UI featuring 22 meta archetypes and an offline strategy coach that costs $0 to run.
 
 ---
 
-## 📐 How It Works (Core Math & Architecture)
+## ✨ Features at a Glance
 
-In competitive player-versus-player games like Clash Royale, public ladder match outcomes are heavily confounded by differences in player skill and trophies. A top-200 Ultimate Champion player playing a weak deck will still beat an average player, creating false correlation signals.
+### 1. 🎮 Clash Royale Arcade Web App
+- **King Blue vs. King Red UI**: Styled with modern Tailwind CSS and custom Supercell-inspired fonts and colors.
+- **Interactive Card Library**: Search and filter across 115+ cards with live average elixir calculation and Evolution slots.
+- **Famous Meta Decks Dropdown**: 1-click loading for 22 iconic competitive archetypes (*Hog 2.6, 2.8 Hog EQ, Pekka Bridge Spam, Log Bait 3.3, LavaLoon, Golem Beatdown, SplashYard, Miner Poison*, etc.).
+- **Sub-5ms Inference**: Powered by ONNX Runtime on CPU (<150MB RAM footprint).
 
-This system isolates the pure card-level interaction advantage using a custom Siamese Neural Network:
+### 2. 🧠 "Coach Royale" — Offline AI Tactical Guide
+- Embedded strategy advisor for deck diagnosis, card swap suggestions, and counter play.
+- **Zero API costs & zero token latency**: Runs 100% offline using tactical knowledge graphs and heuristic rule engines (no OpenAI or Gemini API keys needed).
 
-```
-Deck A (8 Card IDs) ──► Embedding (d=16) ──► MLP ──► Deep Sets Avg Pool ──► v_A ┐
-                                                                                 ├─► Bilinear W = M - M^T ──► σ(v_A^T W v_B) = P(A, B)
-Deck B (8 Card IDs) ──► Embedding (d=16) ──► MLP ──► Deep Sets Avg Pool ──► v_B ┘
-```
-
-### 1. Permutation Invariance (Deep Sets)
-A deck is an unordered set of 8 cards. Shuffling card slots in the UI must produce the identical vector:
-$$v_{\text{deck}} = \frac{1}{8} \sum_{i=1}^{8} \text{MLP}(E(c_i))$$
-Each card ID maps to a trainable 16-dimensional embedding $E(c_i)$. A shared multi-layer perceptron (MLP) projects this embedding before computing the permutation-invariant average.
-
-### 2. Skew-Symmetric Matchup Head
-If Deck A has a $60\%$ probability of defeating Deck B, Deck B must strictly have a $40\%$ probability of defeating Deck A. Additionally, any deck facing a mirror of itself must yield an exact $50\%$ tie.
-
-We compute the matchup logit $\theta(A, B)$ using a skew-symmetric bilinear form:
-$$\theta(A, B) = v_A^T W v_B, \quad W = M - M^T$$
-
-Because $W$ is anti-symmetric ($W^T = -W$):
-* **Self-Symmetry**: $\theta(A, A) = v_A^T W v_A = 0 \implies P(A, A) = \sigma(0) = 50.0\%$
-* **Anti-Symmetry**: $\theta(B, A) = v_B^T W v_A = (v_A^T W^T v_B)^T = -v_A^T W v_B = -\theta(A, B) \implies P(B, A) = 1.0 - P(A, B)$
-
-### 3. Un-confounding Player Skill
-During training on ladder matches, player skill differences are modeled as an odd-function bias $f(\Delta T)$ calculated from trophy difference $\Delta T = T_A - T_B$:
-$$f(\Delta T) = \frac{h(\Delta T) - h(-\Delta T)}{2}$$
-During evaluation and production serving, setting $\Delta T = 0$ strictly sets $f(0) = 0$, completely isolating the intrinsic card advantage.
+### 3. 🔬 Custom Siamese Deep Learning Architecture
+- **Deep Sets (Permutation Invariance)**: In Clash Royale, card order in your deck does not matter. The model uses Deep Sets average pooling $\frac{1}{8}\sum \text{MLP}(E(c_i))$ so card placement never changes the vector.
+- **Skew-Symmetric Bilinear Head**: By structuring the interaction weights as $W = M - M^T$, self-symmetry ($P(A, A) \equiv 50\%$) and anti-symmetry ($P(A, B) = 1.0 - P(B, A)$) are mathematically guaranteed.
+- **Skill Un-confounding**: Models trophy disparity $\Delta T$ during training using an odd function $f(\Delta T)$ and zeroes it out during inference ($\Delta T = 0$) to isolate pure deck strength.
+- **Hybrid Heuristic Guardrails**: Detects meme composition boundaries (e.g., spirit oversaturation, zero-threat decks) to avoid blind spots of pure linear pooling.
 
 ---
 
-## 📊 Experimental Results & Scientific Benchmarks
+## 📊 Benchmark Results & Takeaways
 
-Evaluating models on the held-out chronological test split of **15,082 matches** (from a 100,542-match high-ladder corpus):
+Trained and evaluated on **100,542 high-ladder matches** (>8,500 trophies) with a chronological 15,082-match test split:
 
-| Model Architecture | Test Accuracy | ROC-AUC | Log Loss | Brier Score | ECE (Calibration) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
+| Model Architecture | Test Accuracy | ROC-AUC | Log Loss | Brier Score | ECE |
+|---|:---:|:---:|:---:|:---:|:---:|
 | **Random Guess** | 50.36% | 0.5000 | 0.6931 | 0.2500 | 4.25% |
 | **Logistic Regression (Tuned L2)** | 58.08% | 0.6169 | 0.6702 | 0.2388 | 3.77% |
 | **LightGBM Baseline** | 57.97% | 0.6175 | 0.6726 | 0.2399 | 4.47% |
-| **MatchupModel (Deep Sets + Bradley-Terry)** | **58.12%** | **0.6262** | **0.6670** | **0.2373** | **4.04%** |
+| **My MatchupModel (Deep Sets + Bradley-Terry)** | **58.12%** | **0.6262** | **0.6670** | **0.2373** | **4.04%** |
 
-### Statistical Significance
-- **ROC-AUC (+0.0093 gain)**: **Statistically significant** ($p < 0.001$, DeLong test, 95% CI $[0.0073, 0.0141]$ excludes zero). The Siamese model is measurably superior at ranking matchup quality.
-- **Brier Score (-0.0015 improvement)**: **Statistically significant** (MSE difference 95% CI $[0.0013, 0.0025]$ excludes zero), demonstrating well-calibrated confidence.
-- **Card Overlap Sensitivity**: Tested across shared card overlaps $|D_A \cap D_B| \in [0, 8]$; probabilities remain centered around $0.50$ without sign inversion or ordering bugs.
+### The Honest Engineering Finding
+In a real-time game dominated by micro-placements, reaction time, and cycle rotations, deck composition alone provides a **modest but genuine signal** (~58.1% accuracy / 0.626 ROC-AUC).
+
+The real win here is **ranking quality and calibration**: my Siamese model achieved a statistically significant ROC-AUC gain ($p < 0.001$, DeLong test) and significantly lower Brier error than classical baselines, giving calibrated probabilities rather than erratic guesses.
 
 ---
 
-## 🏗️ Repository Architecture
+## 🛠️ Project Structure
 
 ```
 clash-royale-ml/
 ├── api/
-│   ├── app.py                     # FastAPI production server & ONNX runtime inference
-│   └── coach.py                   # Coach Royale offline AI strategy & card advisor
+│   ├── app.py                     # FastAPI backend & ONNX inference engine
+│   └── coach.py                   # Coach Royale offline tactical advisor
 ├── frontend/
-│   ├── index.html                 # Main Clash Royale arcade UI (Tailwind CSS)
-│   ├── coach.html                 # Coach Royale AI chat & strategy interface
-│   └── js/
-│       └── app.js                 # Dynamic deck selection, famous decks & state management
+│   ├── index.html                 # Arcade UI with card builder & famous decks
+│   └── js/app.js                  # Frontend state, dock picker & modal logic
 ├── features/
-│   ├── card_library.json          # 115+ card catalog (elixir, type, image URLs, evos)
-│   ├── famous_decks.json          # 22 competitive meta deck presets
-│   └── knowledge/
-│       └── card_knowledge.json    # Archetype synergy & counter graphs
+│   ├── card_library.json          # 115+ cards data (elixir, evo slots, stats)
+│   ├── famous_decks.json          # 22 competitive meta deck definitions
+│   └── knowledge/card_knowledge.json # Card synergies, counters & tags
 ├── models/
-│   ├── onnx/
-│   │   └── matchup_model.onnx     # Production ONNX model artifact (23 KB)
-│   └── checkpoints/               # PyTorch training weights
+│   ├── onnx/matchup_model.onnx    # Lightweight ONNX artifact (23 KB)
+│   ├── deck_encoder.py            # Deep Sets encoder implementation
+│   └── interaction_head.py        # Skew-symmetric Bradley-Terry head
 ├── scripts/
-│   ├── build_famous_decks.py      # Meta decks builder script
-│   ├── generate_contrastive_training_data.py # Synthetic constraint dataset pipeline
-│   └── auditing/                  # Data integrity & validation audit scripts
-├── tests/                         # Full automated test suite (29 tests passing)
-├── Dockerfile                     # Production containerization
-├── render.yaml                    # One-click Render infrastructure as code
-└── requirements.txt               # Lightweight runtime dependencies
+│   ├── generate_contrastive_training_data.py # Synthetic dataset generator
+│   └── build_famous_decks.py      # Meta archetypes compiler
+├── tests/                         # 29 unit tests (100% passing)
+├── Dockerfile                     # Optimized container image
+├── render.yaml                    # Free cloud deployment blueprint
+└── requirements.txt               # Lightweight runtime dependencies (<50MB)
 ```
 
 ---
 
-## ⚡ Quickstart
+## 🚀 Getting Started
 
 ### 1. Clone & Install
 ```bash
 git clone https://github.com/apurvaanandbit1-sys/clash-royale-ml.git
 cd clash-royale-ml
 
-# Install lightweight runtime dependencies (FastAPI + ONNX Runtime, <50MB)
+# Install runtime dependencies (super lightweight, <50MB)
 pip install -r requirements.txt
-
-# (Optional) For PyTorch model retraining & data generation:
-# pip install -r requirements-train.txt
 ```
 
-### 2. Run the Web Application Locally
+*(Note: If you want to run offline PyTorch retraining or dataset scripts, install `pip install -r requirements-train.txt`)*
+
+### 2. Run the App
 ```bash
 python -m uvicorn api.app:app --host 127.0.0.1 --port 8000 --reload
 ```
 Open your browser to:
-- **Interactive Matchup Predictor & Coach Royale**: [http://127.0.0.1:8000](http://127.0.0.1:8000) (Click "Coach Royale 🧠" in header for live strategy chat)
-- **Interactive Swagger API Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **Web App**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+- **Interactive Swagger Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-### 3. Run Automated Tests
+### 3. Run Unit Tests
 ```bash
 python -m unittest discover tests
 ```
 
----
-
-## 🐳 Docker & Cloud Deployment
-
-### Running with Docker
+### 4. Run via Docker
 ```bash
-# Build the container image
 docker build -t clash-royale-ml .
-
-# Run the container
 docker run -p 8000:8000 clash-royale-ml
 ```
 
-### Free Cloud Deployment Options
-
-#### Option A: Deploy to Render (Recommended)
-1. Fork or push this repository to your GitHub account.
-2. Sign up at [Render.com](https://render.com) (Free Tier).
-3. Click **New +** -> **Web Service** -> Connect `clash-royale-ml`.
-4. Render will auto-detect the configuration from [`render.yaml`](render.yaml):
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `uvicorn api.app:app --host 0.0.0.0 --port $PORT`
-5. Click **Create Web Service**. Your live URL will be ready in under 2 minutes!
-
-#### Option B: Deploy to Hugging Face Spaces
-1. Create a new Space on [Hugging Face](https://huggingface.co/spaces).
-2. Select **Docker** as the SDK.
-3. Push this repository to your HF Space remote.
-
 ---
 
-## 📜 License & Citation
+## 👤 Author & Connect
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Built with ⚔️ by **Apurv Anand**
 
-```bibtex
-@misc{clash_royale_predictor_2026,
-  author = {Apurv Anand},
-  title = {Clash Royale Intrinsic Matchup Predictor & Tactical AI Coach},
-  year = {2026},
-  publisher = {GitHub},
-  howpublished = {\url{https://github.com/apurvaanandbit1-sys/clash-royale-ml}}
-}
-```
+- **GitHub**: [@apurvaanandbit1-sys](https://github.com/apurvaanandbit1-sys)
+- **Email**: [apurvaanandbit1@gmail.com](mailto:apurvaanandbit1@gmail.com)
+
+If you have feedback, questions about the ML architecture, or want to discuss game balance, feel free to reach out or open an issue!

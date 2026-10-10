@@ -1,1 +1,0 @@
-# Task Area: 02 Backend\n\nDescription: FastAPI endpoints, middleware, prediction services, and validation schemas.\n

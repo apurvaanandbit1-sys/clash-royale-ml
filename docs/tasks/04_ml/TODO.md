@@ -1,1 +1,0 @@
-# TODO Checklist for 04_Ml\n\n- [ ] Initial requirements drafting\n- [ ] Design alignment\n- [ ] Implement prototype\n- [ ] Add unit tests\n- [ ] Code review & approval\n

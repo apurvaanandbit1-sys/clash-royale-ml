@@ -22,7 +22,7 @@ class PDF(FPDF):
         if self.page_no() > 1:
             self.set_y(-15)
             self.set_font('Helvetica', 'I', 8)
-            self.cell(w=self.epw, h=10, txt='[AUTHOR NAME]', align='C')
+            self.cell(w=self.epw, h=10, txt='Apurv Anand', align='C')
 
 def clean_text(text: str) -> str:
     """Replaces non-latin or special math characters with plain text fallbacks to prevent FPDF unicode errors."""
@@ -102,7 +102,7 @@ def generate_pdf():
     
     pdf.ln(30)
     pdf.set_font('Helvetica', '', 12)
-    pdf.multi_cell(w=pdf.epw, h=10, txt='Prepared by [AUTHOR NAME]', align='C')
+    pdf.multi_cell(w=pdf.epw, h=10, txt='Prepared by Apurv Anand', align='C')
     pdf.multi_cell(w=pdf.epw, h=10, txt='Date: July 18, 2026', align='C')
     pdf.multi_cell(w=pdf.epw, h=10, txt='Technical Research Report', align='C')
     
