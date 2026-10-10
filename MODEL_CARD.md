@@ -1,7 +1,7 @@
 # Model Card: Siamese Bradley-Terry MatchupModel
 
 ## Model Details
-*   **Developed by**: Apurv Anand
+*   **Developed by**: Apurva Anand
 *   **Model Type**: Siamese Neural Network with Bradley-Terry Logits Head and Skill Bias Un-confounding
 *   **Language(s)**: Python / PyTorch
 *   **License**: MIT License

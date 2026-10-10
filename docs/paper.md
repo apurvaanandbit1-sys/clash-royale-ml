@@ -1,6 +1,6 @@
 # Modeling Intrinsic Matchup Advantages in Clash Royale via Permutation-Invariant Deep Sets and Skew-Symmetric Bilinear Heads
 
-**Author**: Apurv Anand  
+**Author**: Apurva Anand  
 **Date**: July 19, 2026  
 **Type**: Technical Research Report  
 

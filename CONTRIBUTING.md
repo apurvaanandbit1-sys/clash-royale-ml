@@ -1,6 +1,6 @@
 # Contributing & Feedback
 
-Hi there! 👋 I'm **Apurv Anand**, and this **Clash Royale Matchup Predictor** is a personal portfolio and research project I developed to explore deep learning architectures for card games—specifically permutation-invariant neural networks (Deep Sets) and un-confounding player skill differences.
+Hi there! 👋 I'm **Apurva Anand**, and this **Clash Royale Matchup Predictor** is a personal portfolio and research project I developed to explore deep learning architectures for card games—specifically permutation-invariant neural networks (Deep Sets) and un-confounding player skill differences.
 
 Because this repository serves as a showcase of my personal engineering work, I am currently maintaining and evolving the codebase independently rather than merging broad third-party feature pull requests.
 

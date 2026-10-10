@@ -1,6 +1,6 @@
 # Clash Royale Matchup Predictor — Comprehensive Handover & Project Report
 
-**Author**: Apurv Anand  
+**Author**: Apurva Anand  
 **Date**: August 16, 2026  
 **Status**: Production Ready & Scientifically Validated ($p < 1.0 \times 10^{-19}$)  
 **Repository Location**: `c:\projects\clash-royale-ml`
