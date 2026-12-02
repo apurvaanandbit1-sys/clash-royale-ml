@@ -43,6 +43,8 @@ Open `http://127.0.0.1:8000` for the web UI (`http://127.0.0.1:8000/docs` for Op
 
 **Run tests:** `python -m unittest discover tests` · **Training deps:** `pip install -r requirements-train.txt` · **Train:** `python train.py`
 
+**Documentation:** See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) for system design and model specifications.
+
 ---
 
 Built by **Apurva Anand** · [GitHub](https://github.com/apurvaanandbit1-sys) · [Email](mailto:apurvaanandbit1@gmail.com)
