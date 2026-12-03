@@ -1,0 +1,3920 @@
+{
+  "profile": {
+    "tag": "#2PP0U89",
+    "name": "RoyalePro",
+    "trophies": 9420,
+    "bestTrophies": 9680,
+    "wins": 12450,
+    "losses": 9820,
+    "clan": {
+      "tag": "#CLAN99",
+      "name": "Apex Cycle"
+    },
+    "currentDeck": [
+      {
+        "id": 26000010,
+        "name": "Skeletons",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 1,
+        "iconUrls": {
+          "medium": ""
+        },
+        "evolutionLevel": 1
+      },
+      {
+        "id": 27000000,
+        "name": "Cannon",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 3,
+        "iconUrls": {
+          "medium": ""
+        },
+        "evolutionLevel": 1
+      },
+      {
+        "id": 26000021,
+        "name": "Hog Rider",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 4,
+        "iconUrls": {
+          "medium": ""
+        }
+      },
+      {
+        "id": 26000014,
+        "name": "Musketeer",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 4,
+        "iconUrls": {
+          "medium": ""
+        }
+      },
+      {
+        "id": 26000038,
+        "name": "Ice Golem",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 2,
+        "iconUrls": {
+          "medium": ""
+        }
+      },
+      {
+        "id": 26000030,
+        "name": "Ice Spirit",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 1,
+        "iconUrls": {
+          "medium": ""
+        }
+      },
+      {
+        "id": 28000000,
+        "name": "Fireball",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 4,
+        "iconUrls": {
+          "medium": ""
+        }
+      },
+      {
+        "id": 28000011,
+        "name": "The Log",
+        "level": 14,
+        "maxLevel": 14,
+        "elixirCost": 2,
+        "iconUrls": {
+          "medium": ""
+        }
+      }
+    ]
+  },
+  "battles": [
+    {
+      "type": "PvP",
+      "battleTime": "20261203T200000.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9400,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000000,
+              "name": "Cannon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000014,
+              "name": "Musketeer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000038,
+              "name": "Ice Golem",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP000",
+          "name": "Challenger_0",
+          "startingTrophies": 9410,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000064,
+              "name": "Firecracker",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000014,
+              "name": "Earthquake",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pathOfLegend",
+      "battleTime": "20261203T200700.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9415,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000064,
+              "name": "Firecracker",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000014,
+              "name": "Earthquake",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP001",
+          "name": "Challenger_1",
+          "startingTrophies": 9420,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000001,
+              "name": "Archers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trail",
+      "battleTime": "20261203T191400.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9430,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000001,
+              "name": "Archers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP002",
+          "name": "Challenger_2",
+          "startingTrophies": 9430,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T192100.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9445,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP003",
+          "name": "Challenger_3",
+          "startingTrophies": 9440,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000032,
+              "name": "Miner",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000009,
+              "name": "Poison",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000002,
+              "name": "Goblins",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tournament",
+      "battleTime": "20261203T182800.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9460,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000000,
+              "name": "Cannon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000014,
+              "name": "Musketeer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000038,
+              "name": "Ice Golem",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP004",
+          "name": "Challenger_4",
+          "startingTrophies": 9410,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000013,
+              "name": "Bomber",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000058,
+              "name": "Wall Breakers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000013,
+              "name": "Goblin Drill",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000031,
+              "name": "Fire Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T183500.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9400,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000064,
+              "name": "Firecracker",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000014,
+              "name": "Earthquake",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP005",
+          "name": "Challenger_5",
+          "startingTrophies": 9420,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000024,
+              "name": "Royal Giant",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000044,
+              "name": "Hunter",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000061,
+              "name": "Fisherman",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000050,
+              "name": "Royal Ghost",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000084,
+              "name": "Electro Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pathOfLegend",
+      "battleTime": "20261203T174200.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9415,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000001,
+              "name": "Archers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP006",
+          "name": "Challenger_6",
+          "startingTrophies": 9430,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000004,
+              "name": "Goblin Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000026,
+              "name": "Princess",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000041,
+              "name": "Goblin Gang",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000003,
+              "name": "Inferno Tower",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trail",
+      "battleTime": "20261203T174900.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9430,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP007",
+          "name": "Challenger_7",
+          "startingTrophies": 9440,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000011,
+              "name": "Valkyrie",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000004,
+              "name": "Goblin Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000026,
+              "name": "Princess",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000041,
+              "name": "Goblin Gang",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T165600.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9445,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000000,
+              "name": "Cannon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000014,
+              "name": "Musketeer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000038,
+              "name": "Ice Golem",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP008",
+          "name": "Challenger_8",
+          "startingTrophies": 9410,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000047,
+              "name": "Royal Recruits",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000012,
+              "name": "Goblin Cage",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000059,
+              "name": "Royal Hogs",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000057,
+              "name": "Flying Machine",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000052,
+              "name": "Zappies",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000015,
+              "name": "Barbarian Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000001,
+              "name": "Arrows",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000084,
+              "name": "Electro Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tournament",
+      "battleTime": "20261203T160300.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9460,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000064,
+              "name": "Firecracker",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000014,
+              "name": "Earthquake",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP009",
+          "name": "Challenger_9",
+          "startingTrophies": 9420,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000055,
+              "name": "Mega Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000049,
+              "name": "Bats",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000004,
+              "name": "Goblin Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000056,
+              "name": "Skeleton Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000032,
+              "name": "Miner",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000041,
+              "name": "Goblin Gang",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000019,
+              "name": "Spear Goblins",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000008,
+              "name": "Zap",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T151000.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9400,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000001,
+              "name": "Archers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP010",
+          "name": "Challenger_10",
+          "startingTrophies": 9430,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 27000002,
+              "name": "Mortar",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000049,
+              "name": "Bats",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000032,
+              "name": "Miner",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000041,
+              "name": "Goblin Gang",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000019,
+              "name": "Spear Goblins",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000022,
+              "name": "Minion Horde",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pathOfLegend",
+      "battleTime": "20261203T151700.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9415,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP011",
+          "name": "Challenger_11",
+          "startingTrophies": 9440,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000036,
+              "name": "Battle Ram",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000008,
+              "name": "Zap",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000004,
+              "name": "P.E.K.K.A",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000046,
+              "name": "Bandit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000050,
+              "name": "Royal Ghost",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000042,
+              "name": "Electro Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000062,
+              "name": "Magic Archer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000009,
+              "name": "Poison",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trail",
+      "battleTime": "20261203T142400.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9430,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000000,
+              "name": "Cannon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000014,
+              "name": "Musketeer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000038,
+              "name": "Ice Golem",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP012",
+          "name": "Challenger_12",
+          "startingTrophies": 9410,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000036,
+              "name": "Battle Ram",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000008,
+              "name": "Zap",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000004,
+              "name": "P.E.K.K.A",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000051,
+              "name": "Ram Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000046,
+              "name": "Bandit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000042,
+              "name": "Electro Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000007,
+              "name": "Lightning",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000015,
+              "name": "Barbarian Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T143100.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9445,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000064,
+              "name": "Firecracker",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000014,
+              "name": "Earthquake",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP013",
+          "name": "Challenger_13",
+          "startingTrophies": 9420,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000055,
+              "name": "Mega Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000058,
+              "name": "Wall Breakers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000046,
+              "name": "Bandit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000050,
+              "name": "Royal Ghost",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000032,
+              "name": "Miner",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000049,
+              "name": "Bats",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000008,
+              "name": "Zap",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000042,
+              "name": "Electro Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tournament",
+      "battleTime": "20261203T133800.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9460,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000001,
+              "name": "Archers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP014",
+          "name": "Challenger_14",
+          "startingTrophies": 9430,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000015,
+              "name": "Baby Dragon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000008,
+              "name": "Barbarians",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000009,
+              "name": "Golem",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 8,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000048,
+              "name": "Night Witch",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000039,
+              "name": "Mega Minion",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000035,
+              "name": "Lumberjack",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000007,
+              "name": "Lightning",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T134500.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9400,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP015",
+          "name": "Challenger_15",
+          "startingTrophies": 9440,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000008,
+              "name": "Barbarians",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000008,
+              "name": "Zap",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000029,
+              "name": "Lava Hound",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000006,
+              "name": "Balloon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000039,
+              "name": "Mega Minion",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000005,
+              "name": "Minions",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000009,
+              "name": "Tombstone",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pathOfLegend",
+      "battleTime": "20261203T125200.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9415,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000000,
+              "name": "Cannon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000014,
+              "name": "Musketeer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000038,
+              "name": "Ice Golem",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP016",
+          "name": "Challenger_16",
+          "startingTrophies": 9410,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000013,
+              "name": "Bomber",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000000,
+              "name": "Cannon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000085,
+              "name": "Electro Giant",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 7,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000007,
+              "name": "Lightning",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000074,
+              "name": "Golden Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000015,
+              "name": "Baby Dragon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000015,
+              "name": "Barbarian Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trail",
+      "battleTime": "20261203T125900.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9430,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000064,
+              "name": "Firecracker",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000021,
+              "name": "Hog Rider",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000014,
+              "name": "Earthquake",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP017",
+          "name": "Challenger_17",
+          "startingTrophies": 9420,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000049,
+              "name": "Bats",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000014,
+              "name": "Musketeer",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000003,
+              "name": "Giant",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000010,
+              "name": "Graveyard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000034,
+              "name": "Bowler",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000048,
+              "name": "Night Witch",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000001,
+              "name": "Arrows",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000017,
+              "name": "Giant Snowball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PvP",
+      "battleTime": "20261203T110600.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9445,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000001,
+              "name": "Archers",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000030,
+              "name": "Ice Spirit",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000000,
+              "name": "Fireball",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP018",
+          "name": "Challenger_18",
+          "startingTrophies": 9430,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 28000008,
+              "name": "Zap",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000005,
+              "name": "Minions",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000060,
+              "name": "Goblin Giant",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000033,
+              "name": "Sparky",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000018,
+              "name": "Mini P.E.K.K.A",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000027,
+              "name": "Dark Prince",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000042,
+              "name": "Electro Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000002,
+              "name": "Rage",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tournament",
+      "battleTime": "20261203T111300.000Z",
+      "arena": {
+        "name": "Legendary Arena"
+      },
+      "team": [
+        {
+          "tag": "#2PP0U89",
+          "name": "RoyalePro",
+          "startingTrophies": 9460,
+          "crowns": 2,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 27000008,
+              "name": "X-Bow",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000006,
+              "name": "Tesla",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000012,
+              "name": "Tornado",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000003,
+              "name": "Rocket",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 6,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000011,
+              "name": "The Log",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ],
+      "opponent": [
+        {
+          "tag": "#OPP019",
+          "name": "Challenger_19",
+          "startingTrophies": 9440,
+          "crowns": 1,
+          "cards": [
+            {
+              "id": 26000000,
+              "name": "Knight",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 26000010,
+              "name": "Skeletons",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 1,
+              "iconUrls": {
+                "medium": ""
+              },
+              "evolutionLevel": 1
+            },
+            {
+              "id": 28000010,
+              "name": "Graveyard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 5,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000015,
+              "name": "Baby Dragon",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 26000023,
+              "name": "Ice Wizard",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 27000009,
+              "name": "Tombstone",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 3,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000009,
+              "name": "Poison",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 4,
+              "iconUrls": {
+                "medium": ""
+              }
+            },
+            {
+              "id": 28000015,
+              "name": "Barbarian Barrel",
+              "level": 14,
+              "maxLevel": 14,
+              "elixirCost": 2,
+              "iconUrls": {
+                "medium": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

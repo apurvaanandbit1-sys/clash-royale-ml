@@ -1,5 +1,5 @@
 import json
-import yaml
+from datetime import datetime, timezone
 import numpy as np
 import onnxruntime as ort
 from pathlib import Path
@@ -10,7 +10,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sklearn.manifold import TSNE
 
+from app.database import get_db, init_db
 from app.interactions import compute_antisymmetric_interaction, normalize_deck
+from app.supercell_client import fetch_player_battles, fetch_player_profile
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -114,6 +116,9 @@ def startup_event():
     # 4. Precompute top meta decks cache
     meta_deck_cache = {}
 
+    # 5. Initialize SQLite operational database
+    init_db()
+
 # Global knowledge state
 card_knowledge_data: Dict[str, dict] = {}
 win_conditions_set = set()
@@ -213,39 +218,24 @@ def deck_key(p1_deck: List[int], p2_deck: List[int], p1_evos: List[int], p2_evos
     e2 = "-".join(sorted([str(c) for c in p2_evos]))
     return f"{s1}_{s2}_{e1}_{e2}"
 
-@app.post("/predict", response_model=PredictResponse)
-def predict_matchup(req: PredictRequest):
-    if len(req.p1_deck) != 8 or len(req.p2_deck) != 8:
-        raise HTTPException(status_code=400, detail="Decks must contain exactly 8 card IDs.")
-        
-    key = deck_key(req.p1_deck, req.p2_deck, req.p1_evos, req.p2_evos)
-    if key in meta_deck_cache and req.trophy_diff == 0.0:
-        prob = meta_deck_cache[key]
-        p1_score, p1_comp, p1_insights = evaluate_deck_structure(req.p1_deck, req.p1_evos)
-        p2_score, p2_comp, p2_insights = evaluate_deck_structure(req.p2_deck, req.p2_evos)
-        all_insights = [f"Player: {i}" for i in p1_insights] + [f"Opponent: {i}" for i in p2_insights]
-        return PredictResponse(
-            win_probability=prob,
-            categorical_band=get_categorical_band(prob),
-            cached=True,
-            p1_composition=p1_comp,
-            p2_composition=p2_comp,
-            insights=all_insights
-        )
-        
-    p1_indices = [card_to_idx.get(str(c), 0) for c in req.p1_deck]
-    p2_indices = [card_to_idx.get(str(c), 0) for c in req.p2_deck]
-    
-    p1_indices = [card_to_idx.get(str(c), 0) for c in req.p1_deck]
-    p2_indices = [card_to_idx.get(str(c), 0) for c in req.p2_deck]
-    p1_evo_set = {str(e) for e in req.p1_evos}
-    p2_evo_set = {str(e) for e in req.p2_evos}
-    p1_evo_mask = [1 if str(c) in p1_evo_set else 0 for c in req.p1_deck]
-    p2_evo_mask = [1 if str(c) in p2_evo_set else 0 for c in req.p2_deck]
+def _predict_matchup_details(
+    p1_deck: List[int],
+    p2_deck: List[int],
+    p1_evos: List[int],
+    p2_evos: List[int],
+    trophy_diff: float = 0.0,
+) -> tuple[float, Dict[str, Any], Dict[str, Any], List[str]]:
+    """Runs the 5-input Evo-aware ONNX model + antisymmetric logit-space interaction layer."""
+    p1_indices = [card_to_idx.get(str(c), 0) for c in p1_deck]
+    p2_indices = [card_to_idx.get(str(c), 0) for c in p2_deck]
+    p1_evo_set = {str(e) for e in p1_evos}
+    p2_evo_set = {str(e) for e in p2_evos}
+    p1_evo_mask = [1 if str(c) in p1_evo_set else 0 for c in p1_deck]
+    p2_evo_mask = [1 if str(c) in p2_evo_set else 0 for c in p2_deck]
 
     p1_arr = np.array([p1_indices], dtype=np.int64)
     p2_arr = np.array([p2_indices], dtype=np.int64)
-    td_arr = np.array([[req.trophy_diff]], dtype=np.float32)
+    td_arr = np.array([[trophy_diff]], dtype=np.float32)
     e1_arr = np.array([p1_evo_mask], dtype=np.int64)
     e2_arr = np.array([p2_evo_mask], dtype=np.int64)
 
@@ -258,7 +248,6 @@ def predict_matchup(req: PredictRequest):
             feed["p2_evo_mask"] = ev2
         return float(onnx_session.run(None, feed)[0][0][0])
 
-    # Symmetrize raw ONNX logit: z_model = 0.5 * (logit(A, B) - logit(B, A))
     raw_ab = _run_onnx(p1_arr, p2_arr, td_arr, e1_arr, e2_arr)
     raw_ba = _run_onnx(p2_arr, p1_arr, -td_arr, e2_arr, e1_arr)
 
@@ -268,25 +257,49 @@ def predict_matchup(req: PredictRequest):
 
     z_model = 0.5 * (_to_logit(raw_ab) - _to_logit(raw_ba))
 
-    # Antisymmetric multi-axis interaction layer + structural meme-deck guardrails
     _counter_ab, interaction_shift, counter_reasons = compute_antisymmetric_interaction(
-        req.p1_deck, req.p2_deck, req.p1_evos, req.p2_evos, cards_library_data, card_knowledge_data
+        p1_deck, p2_deck, p1_evos, p2_evos, cards_library_data, card_knowledge_data
     )
-    p1_score, p1_comp, p1_insights = evaluate_deck_structure(req.p1_deck, req.p1_evos)
-    p2_score, p2_comp, p2_insights = evaluate_deck_structure(req.p2_deck, req.p2_evos)
+    p1_score, p1_comp, p1_insights = evaluate_deck_structure(p1_deck, p1_evos)
+    p2_score, p2_comp, p2_insights = evaluate_deck_structure(p2_deck, p2_evos)
 
     adjusted_logit = z_model + interaction_shift + (p1_score - p2_score)
     final_prob = float(1.0 / (1.0 + np.exp(-adjusted_logit)))
-
-    # Cache intrinsic predictions
-    if req.trophy_diff == 0.0:
-        meta_deck_cache[key] = final_prob
 
     all_insights = (
         counter_reasons
         + [f"Your Deck: {i}" for i in p1_insights]
         + [f"Opponent Deck: {i}" for i in p2_insights]
     )
+    return final_prob, p1_comp, p2_comp, all_insights
+
+
+@app.post("/predict", response_model=PredictResponse)
+def predict_matchup(req: PredictRequest):
+    if len(req.p1_deck) != 8 or len(req.p2_deck) != 8:
+        raise HTTPException(status_code=400, detail="Decks must contain exactly 8 card IDs.")
+        
+    key = deck_key(req.p1_deck, req.p2_deck, req.p1_evos, req.p2_evos)
+    if key in meta_deck_cache and req.trophy_diff == 0.0:
+        prob = meta_deck_cache[key]
+        _p1_score, p1_comp, p1_insights = evaluate_deck_structure(req.p1_deck, req.p1_evos)
+        _p2_score, p2_comp, p2_insights = evaluate_deck_structure(req.p2_deck, req.p2_evos)
+        all_insights = [f"Player: {i}" for i in p1_insights] + [f"Opponent: {i}" for i in p2_insights]
+        return PredictResponse(
+            win_probability=prob,
+            categorical_band=get_categorical_band(prob),
+            cached=True,
+            p1_composition=p1_comp,
+            p2_composition=p2_comp,
+            insights=all_insights
+        )
+
+    final_prob, p1_comp, p2_comp, all_insights = _predict_matchup_details(
+        req.p1_deck, req.p2_deck, req.p1_evos, req.p2_evos, req.trophy_diff
+    )
+
+    if req.trophy_diff == 0.0:
+        meta_deck_cache[key] = final_prob
     
     return PredictResponse(
         win_probability=final_prob,
@@ -342,6 +355,206 @@ def coach_chat(req: CoachRequest):
 @app.get("/health")
 def health_check():
     return {"status": "ok", "onnx_model_loaded": onnx_session is not None}
+
+
+COMPETITIVE_1V1_MODES = {"PvP", "pathOfLegend", "trail", "tournament"}
+
+
+@app.get("/api/player/{tag}")
+def get_player_profile(tag: str):
+    try:
+        profile, norm_tag, source = fetch_player_profile(tag)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+    mapped_deck = []
+    for c in profile.get("currentDeck", []):
+        cid_str = str(c.get("id", ""))
+        lib_entry = cards_library_data.get(cid_str, {})
+        mapped_deck.append({
+            "id": c.get("id"),
+            "name": lib_entry.get("name", c.get("name")),
+            "elixir": lib_entry.get("elixir", c.get("elixirCost")),
+            "rarity": lib_entry.get("rarity"),
+            "icon": lib_entry.get("icon") or c.get("iconUrls", {}).get("medium"),
+            "is_evo": c.get("evolutionLevel", 0) > 0,
+        })
+
+    return {
+        "name": profile.get("name"),
+        "tag": norm_tag,
+        "trophies": profile.get("trophies", 0),
+        "bestTrophies": profile.get("bestTrophies", 0),
+        "wins": profile.get("wins", 0),
+        "losses": profile.get("losses", 0),
+        "clan": profile.get("clan"),
+        "currentDeck": mapped_deck,
+        "source": source,
+    }
+
+
+@app.get("/api/player/{tag}/battles")
+def get_player_battles(tag: str):
+    try:
+        raw_battles, norm_tag, source = fetch_player_battles(tag)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+    audited_battles = []
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    init_db()
+    conn = get_db()
+    try:
+        for b in raw_battles:
+            mode = b.get("type", "")
+            team = b.get("team", [])
+            opponent = b.get("opponent", [])
+            if mode not in COMPETITIVE_1V1_MODES or len(team) != 1 or len(opponent) != 1:
+                continue
+
+            p1_cards = team[0].get("cards", [])
+            p2_cards = opponent[0].get("cards", [])
+            if len(p1_cards) != 8 or len(p2_cards) != 8:
+                continue
+
+            p1_ids = [int(c["id"]) for c in p1_cards]
+            p2_ids = [int(c["id"]) for c in p2_cards]
+            p1_evos = [int(c["id"]) for c in p1_cards if c.get("evolutionLevel", 0) > 0]
+            p2_evos = [int(c["id"]) for c in p2_cards if c.get("evolutionLevel", 0) > 0]
+
+            prob, _p1_comp, _p2_comp, insights = _predict_matchup_details(
+                p1_ids, p2_ids, p1_evos, p2_evos, trophy_diff=0.0
+            )
+            p_crowns = team[0].get("crowns", 0)
+            o_crowns = opponent[0].get("crowns", 0)
+            result = "win" if p_crowns > o_crowns else ("loss" if p_crowns < o_crowns else "draw")
+            battle_time = b.get("battleTime", "")
+
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO battle_audits (
+                    player_tag, battle_time, game_mode, result,
+                    player_deck_json, opponent_deck_json,
+                    predicted_win_prob, model_version, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    norm_tag,
+                    battle_time,
+                    mode,
+                    result,
+                    json.dumps(p1_ids),
+                    json.dumps(p2_ids),
+                    prob,
+                    "v1.1-dl3-hybrid",
+                    now_iso,
+                ),
+            )
+
+            audited_battles.append({
+                "battle_time": battle_time,
+                "game_mode": mode,
+                "result": result,
+                "player_crowns": p_crowns,
+                "opponent_crowns": o_crowns,
+                "player_deck": p1_ids,
+                "opponent_deck": p2_ids,
+                "player_evos": p1_evos,
+                "opponent_evos": p2_evos,
+                "predicted_win_prob": round(prob, 4),
+                "categorical_band": get_categorical_band(prob),
+                "top_insight": insights[0] if insights else "",
+            })
+        conn.commit()
+    finally:
+        conn.close()
+
+    n = len(audited_battles)
+    wins = sum(1 for x in audited_battles if x["result"] == "win")
+    losses = sum(1 for x in audited_battles if x["result"] == "loss")
+    actual_wr = round(wins / n, 4) if n else 0.0
+    expected_wr = round(sum(x["predicted_win_prob"] for x in audited_battles) / n, 4) if n else 0.0
+    upset_wins = sum(1 for x in audited_battles if x["result"] == "win" and x["predicted_win_prob"] < 0.42)
+    tough_losses = sum(1 for x in audited_battles if x["result"] == "loss" and x["predicted_win_prob"] > 0.58)
+
+    return {
+        "player_tag": norm_tag,
+        "source": source,
+        "assumption_note": "Skill-neutral & equal-level deck matchup estimate",
+        "matches_analyzed": n,
+        "wins": wins,
+        "losses": losses,
+        "actual_win_rate": actual_wr,
+        "expected_win_rate": expected_wr,
+        "upset_wins": upset_wins,
+        "tough_losses": tough_losses,
+        "battles": audited_battles,
+    }
+
+
+@app.get("/api/calibration")
+def get_live_calibration():
+    init_db()
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            "SELECT result, predicted_win_prob FROM battle_audits WHERE result IN ('win', 'loss')"
+        ).fetchall()
+    finally:
+        conn.close()
+
+    total = len(rows)
+    if total == 0:
+        return {
+            "total_audited_battles": 0,
+            "overall_brier_score": None,
+            "overall_accuracy": None,
+            "bins": [
+                {"bin_label": "[0.3-0.4]", "count": 0, "mean_predicted": None, "empirical_win_rate": None},
+                {"bin_label": "[0.4-0.5]", "count": 0, "mean_predicted": None, "empirical_win_rate": None},
+                {"bin_label": "[0.5-0.6]", "count": 0, "mean_predicted": None, "empirical_win_rate": None},
+                {"bin_label": "[0.6-0.7]", "count": 0, "mean_predicted": None, "empirical_win_rate": None},
+                {"bin_label": "[0.7-0.8]", "count": 0, "mean_predicted": None, "empirical_win_rate": None},
+            ],
+        }
+
+    probs = [float(r["predicted_win_prob"]) for r in rows]
+    targets = [1.0 if r["result"] == "win" else 0.0 for r in rows]
+    brier = sum((p - y) ** 2 for p, y in zip(probs, targets)) / total
+    acc = sum(1 for p, y in zip(probs, targets) if (p >= 0.5) == (y == 1.0)) / total
+
+    bin_defs = [
+        (0.3, 0.4, "[0.3-0.4]", False),
+        (0.4, 0.5, "[0.4-0.5]", False),
+        (0.5, 0.6, "[0.5-0.6]", False),
+        (0.6, 0.7, "[0.6-0.7]", False),
+        (0.7, 0.8, "[0.7-0.8]", True),
+    ]
+    bins_out = []
+    for lo, hi, label, include_hi in bin_defs:
+        idx_list = [
+            i for i, p in enumerate(probs)
+            if (lo <= p <= hi if include_hi else lo <= p < hi)
+        ]
+        cnt = len(idx_list)
+        bins_out.append({
+            "bin_label": label,
+            "count": cnt,
+            "mean_predicted": round(sum(probs[i] for i in idx_list) / cnt, 4) if cnt else None,
+            "empirical_win_rate": round(sum(targets[i] for i in idx_list) / cnt, 4) if cnt else None,
+        })
+
+    return {
+        "total_audited_battles": total,
+        "overall_brier_score": round(brier, 4),
+        "overall_accuracy": round(acc, 4),
+        "bins": bins_out,
+    }
 
 # Initialize global state immediately
 startup_event()
