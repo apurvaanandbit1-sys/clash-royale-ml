@@ -9,7 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sklearn.manifold import TSNE
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 
+from app.auth import limiter, router as auth_router
 from app.database import get_db, init_db
 from app.interactions import compute_antisymmetric_interaction, normalize_deck
 from app.supercell_client import fetch_player_battles, fetch_player_profile
@@ -21,6 +24,9 @@ app = FastAPI(
     description="Production API for Clash Royale deck matchup prediction and card embedding analysis.",
     version="1.0.0"
 )
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.include_router(auth_router)
 
 # Enable CORS for frontend
 app.add_middleware(
