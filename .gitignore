@@ -16,27 +16,25 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 
-# Databases & Large Datasets
+# Databases & Local Datasets
 data/
 *.db
 *.db-*
 *.sqlite3
 *.parquet
 
-# Model Checkpoints (Temporary experiment training folders)
-models/checkpoints/temp_*
-models/checkpoints/*.tmp
-
-# Logs
-*.log
+# Logs & Checkpoints
 logs/
+*.log
+artifacts/checkpoints/
+*.tmp
+
+# Local Scratch & Personal Notes
+scratch/
+INTERVIEW_CHEATSHEET.md
 
 # IDE & OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-# Scratch Downloads & Artifacts
-downloads/
-*.pdf
