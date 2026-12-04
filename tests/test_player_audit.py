@@ -126,12 +126,16 @@ class TestPlayerAuditAndCalibration(unittest.TestCase):
             self.assertEqual(r_stale.status_code, 200)
             self.assertEqual(r_stale.json()["source"], "cached")
 
-        # 4. Clear cache and simulate 403 -> falls back to 'sample'
+        # 4. Clear cache and simulate 403 -> falls back to 'sample' and records sanitized reason
         clear_cache()
+        err_resp.text = "Access denied"
         with patch("app.supercell_client.httpx.get", return_value=err_resp):
             r_fallback = self.client.get("/api/player/2PP0U89")
             self.assertEqual(r_fallback.status_code, 200)
             self.assertEqual(r_fallback.json()["source"], "sample")
+        health = self.client.get("/health").json()
+        self.assertIn("HTTP 403", health["last_fallback_reason"])
+        self.assertNotIn("test-key", str(health["last_fallback_reason"]))
 
     def test_live_calibration_endpoint(self):
         # Empty DB calibration

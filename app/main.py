@@ -15,7 +15,11 @@ from slowapi.errors import RateLimitExceeded
 from app.auth import limiter, router as auth_router
 from app.database import get_db, init_db
 from app.interactions import compute_antisymmetric_interaction, normalize_deck
-from app.supercell_client import fetch_player_battles, fetch_player_profile
+from app.supercell_client import (
+    fetch_player_battles,
+    fetch_player_profile,
+    get_last_fallback_reason,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -383,6 +387,7 @@ def health_check():
         "onnx_model_loaded": loaded,
         "model_loaded": loaded,
         "default_source_mode": default_mode,
+        "last_fallback_reason": get_last_fallback_reason(),
     }
 
 
