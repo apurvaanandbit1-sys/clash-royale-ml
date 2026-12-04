@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
             reject(err);
           }
         };
-        openAuthModal('login', 'Session expired or sign-in required. Please sign in to continue.');
+        openAuthModal('login', 'Session expired. Please log in to continue.');
       });
     }
 
@@ -252,17 +252,17 @@ document.addEventListener('DOMContentLoaded', () => {
       els.authPasswordInput.required = true;
       els.authTagInput.required = false;
       if (mode === 'register') {
-        els.authModalTitle.textContent = 'Create Account';
+        els.authModalTitle.textContent = 'Register';
         els.authTabRegister.className = 'flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-800 text-white cursor-pointer';
         els.authTabLogin.className = 'flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer';
         els.authTagInput.classList.remove('hidden');
         els.authSubmitBtn.textContent = 'Register';
       } else {
-        els.authModalTitle.textContent = 'Sign In';
+        els.authModalTitle.textContent = 'Log in';
         els.authTabLogin.className = 'flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-800 text-white cursor-pointer';
         els.authTabRegister.className = 'flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer';
         els.authTagInput.classList.add('hidden');
-        els.authSubmitBtn.textContent = 'Sign In';
+        els.authSubmitBtn.textContent = 'Log in';
       }
     }
   }
@@ -564,8 +564,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const total = data.total_audited_battles || 0;
 
       if (total < 20) {
-        els.calSummary.textContent = `Audited live battles: ${total}`;
-        els.calEmptyState.textContent = `Need at least 20 live audited battles for reliable calibration curves (currently ${total}). Search a live player tag with CR_API_KEY configured to accumulate audits.`;
+        els.calSummary.textContent = `Logged live battles: ${total}`;
+        els.calEmptyState.textContent = `Need at least 20 live battles for calibration bins (currently ${total}). Search a live player tag when CR_API_KEY is set to collect more.`;
         els.calEmptyState.classList.remove('hidden');
       } else {
         els.calEmptyState.classList.add('hidden');

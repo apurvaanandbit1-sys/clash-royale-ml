@@ -59,14 +59,14 @@
         </button>
 
         <button id="auth-open-btn" class="font-royale text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-xl shadow-sm transition-all cursor-pointer">
-          Sign In / Register
+          Register / Log in
         </button>
 
         <div id="auth-user-bar" class="hidden items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1 text-xs">
           <span id="auth-user-email" dir="auto" class="font-bold text-slate-800 max-w-[140px] truncate"></span>
           <button id="auth-link-tag-btn" type="button" class="text-[11px] font-bold text-crBlue hover:underline cursor-pointer">Link Tag</button>
           <span class="text-slate-300">|</span>
-          <button id="auth-logout-btn" type="button" title="Clears local session token" class="text-[11px] font-bold text-slate-500 hover:text-red-600 cursor-pointer">Log Out</button>
+          <button id="auth-logout-btn" type="button" title="Clears local session token" class="text-[11px] font-bold text-slate-500 hover:text-red-600 cursor-pointer">Log out</button>
         </div>
       </div>
     </div>
@@ -84,7 +84,7 @@
 
   <!-- Sticky Demo Data Banner (shown whenever source === 'sample') -->
   <div id="demo-banner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2 text-xs font-bold text-center sticky top-[92px] z-30 shadow-sm">
-    <span>⚠️ Demo Data — showing sample player snapshot, not a live Supercell lookup.</span>
+    <span>⚠️ Demo data: showing a sample player snapshot instead of live Supercell API results.</span>
     <button id="demo-banner-dismiss" type="button" class="ml-3 underline text-amber-800 hover:text-amber-950 cursor-pointer">Dismiss</button>
   </div>
 
@@ -425,8 +425,8 @@
       <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h3 class="font-royale text-base text-slate-800 uppercase">Live Production Calibration</h3>
-            <p class="text-[11px] font-semibold text-slate-500">Audited unseen ladder lookups (non-random player sample; bins with n &lt; 20 are dimmed).</p>
+            <h3 class="font-royale text-base text-slate-800 uppercase">Live Calibration</h3>
+            <p class="text-[11px] font-semibold text-slate-500">Checked against recent 1v1 lookups (non-random sample; bins with n &lt; 20 are dimmed).</p>
           </div>
           <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
             <input id="cal-level-matched-toggle" type="checkbox" class="rounded border-slate-300" />
@@ -445,20 +445,20 @@
     <div id="auth-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
       <div class="bg-white border-2 border-slate-200 w-full max-w-md rounded-2xl shadow-2xl p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <h3 id="auth-modal-title" class="font-royale text-lg text-slate-800 uppercase">Sign In</h3>
+          <h3 id="auth-modal-title" class="font-royale text-lg text-slate-800 uppercase">Log in</h3>
           <button id="auth-close-btn" type="button" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-black text-slate-700 cursor-pointer">✕</button>
         </div>
         <div id="auth-mode-tabs" class="flex gap-2">
-          <button id="auth-tab-login" type="button" class="flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-800 text-white cursor-pointer">Sign In</button>
+          <button id="auth-tab-login" type="button" class="flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-800 text-white cursor-pointer">Log in</button>
           <button id="auth-tab-register" type="button" class="flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Register</button>
         </div>
         <div id="auth-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl px-3 py-2"></div>
         <form id="auth-form" class="flex flex-col gap-2.5">
-          <input id="auth-email-input" type="email" placeholder="Email address" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
+          <input id="auth-email-input" type="email" placeholder="Email" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
           <input id="auth-password-input" type="password" placeholder="Password (6-64 chars)" minlength="6" maxlength="64" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
-          <input id="auth-tag-input" type="text" placeholder="Optional CR Tag (e.g. #2PP0U89)" maxlength="16" class="hidden bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 uppercase" />
+          <input id="auth-tag-input" type="text" placeholder="Player tag (optional, e.g. #2PP0U89)" maxlength="16" class="hidden bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 uppercase" />
           <button id="auth-submit-btn" type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-            Continue
+            Log in
           </button>
         </form>
       </div>
