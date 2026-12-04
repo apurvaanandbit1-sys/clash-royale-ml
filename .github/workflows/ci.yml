@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements*.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run unit tests
+        env:
+          JWT_SECRET: ci-test-jwt-secret-key
+          APP_DB_PATH: ${{ runner.temp }}/ci_app.db
+          CR_API_KEY: ""
+        run: python -m unittest discover tests -v
+
+      - name: Build Docker image
+        run: docker build -t clash-royale-ml:ci .
+
+      - name: Smoke test Docker container
+        run: |
+          docker run -d --name cr-ci-app -p 8000:8000 -e JWT_SECRET=ci-docker-jwt-secret clash-royale-ml:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/health; then
+              echo ""
+              break
+            fi
+            sleep 1
+          done
+          STATUS=$(curl -s -o /tmp/battles.json -w "%{http_code}" http://127.0.0.1:8000/api/player/2P0LY9/battles)
+          echo "GET /api/player/2P0LY9/battles -> HTTP $STATUS"
+          test "$STATUS" -eq 200
+
+      - name: Clean up Docker container
+        if: always()
+        run: docker rm -f cr-ci-app || true

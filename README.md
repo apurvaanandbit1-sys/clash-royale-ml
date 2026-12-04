@@ -43,6 +43,14 @@ All models were evaluated on a chronological **15,082-match held-out test split*
 
 ---
 
+## v2 Features
+
+- **Player Tag Lookup & Battle Audit (`GET /api/player/{tag}`, `/battles`):** Looks up any Clash Royale player via the Supercell API (with bounded 60s TTL cache and automatic `artifacts/sample_player.json` fallback), filters strictly to competitive 1v1 modes, and scores recent battles for **Model vs. Reality** (`Actual` vs. `Expected` win rate, `Upset Wins`, `Tough Losses`).
+- **Live Calibration (`GET /api/calibration`):** Aggregates persisted live battle audits into reliability bins (`[0.3-0.4]` through `[0.7-0.8]`) with a level-matched (`|ΔLvl| <= 1.5`) filter.
+- **JWT Auth & Saved Decks (`/api/auth/*`):** Timing-safe `bcrypt` + `HS256` JWT accounts (`register`, `login`, `me`, `tag` linking) and per-user saved deck CRUD (up to 20 decks).
+
+---
+
 ## Local Setup
 
 ```bash
@@ -51,6 +59,7 @@ cd clash-royale-ml
 python -m venv .venv
 # Windows: .\.venv\Scripts\activate | macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env   # set JWT_SECRET (and optional CR_API_KEY)
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -62,18 +71,23 @@ Open `http://127.0.0.1:8000` for the web UI, or `http://127.0.0.1:8000/docs` for
 # Run unit tests
 python -m unittest discover tests -v
 
-# Optional: install training dependencies and run training / ONNX export
-pip install -r requirements-train.txt
-python -m ml.train --dataset matches_with_features.parquet --epochs 5
+# Optional: install dev/training dependencies and run training / ONNX export
+pip install -r requirements-dev.txt
+python -m ml.train --db data/clashroyale.db --epochs 6
 python -m ml.export_onnx
 ```
 
-### Docker
+### Docker & Render Deployment
 
 ```bash
 docker build -t clash-royale-ml .
-docker run -p 8000:8000 clash-royale-ml
+docker run -p 8000:8000 -e JWT_SECRET=change-me clash-royale-ml
 ```
+
+**Render free-tier notes (`render.yaml`):**
+- Runs as a single Uvicorn worker (`--workers 1`) with `healthCheckPath: /health` and an auto-generated `JWT_SECRET`.
+- SQLite (`APP_DB_PATH=data/app.db`) uses ephemeral local disk on the free tier unless a persistent disk is mounted at `/data` (in which case set `APP_DB_PATH=/data/app.db`).
+- If `CR_API_KEY` is unset or the Supercell API is unreachable/IP-restricted from the cloud host (or use `CR_API_BASE_URL=https://proxy.royaleapi.dev/v1`), the app automatically falls back to cached data or `artifacts/sample_player.json` and displays a **Demo Data** banner.
 
 ---
 

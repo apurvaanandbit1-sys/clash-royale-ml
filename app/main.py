@@ -9,7 +9,6 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from sklearn.manifold import TSNE
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
@@ -118,11 +117,12 @@ def startup_event():
         raise FileNotFoundError(f"ONNX model missing at {onnx_path}. Run python -m ml.export_onnx first.")
     onnx_session = ort.InferenceSession(str(onnx_path))
     
-    # 3. Load card embeddings & precompute 2D projection (tied to matchup_model.pt)
+    # 3. Load card embeddings & precompute 2D projection (optional if torch & sklearn installed)
     ckpt_path = PROJECT_ROOT / "artifacts" / "matchup_model.pt"
     if ckpt_path.exists():
         try:
             import torch
+            from sklearn.manifold import TSNE
             ckpt = torch.load(ckpt_path, map_location="cpu")
             state_dict = ckpt.get("model_state", ckpt)
             if "encoder.embeddings.weight" in state_dict:
