@@ -564,13 +564,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const total = data.total_audited_battles || 0;
 
       if (total < 20) {
-        els.calSummary.textContent = `Logged live battles: ${total}`;
-        els.calEmptyState.textContent = `Need at least 20 live battles for calibration bins (currently ${total}). Search a live player tag when CR_API_KEY is set to collect more.`;
+        els.calSummary.textContent = `Battles tracked: ${total}`;
+        els.calEmptyState.textContent = `Search a few player tags to track at least 20 live 1v1 battles and see how often our odds hit the mark! (Currently ${total}/20)`;
         els.calEmptyState.classList.remove('hidden');
       } else {
         els.calEmptyState.classList.add('hidden');
-        els.calSummary.textContent = `Audited Battles: ${total} · Accuracy: ${(data.overall_accuracy * 100).toFixed(1)}% · Brier Score: ${data.overall_brier_score}`;
+        els.calSummary.textContent = `Battles tracked: ${total} · Accuracy: ${(data.overall_accuracy * 100).toFixed(1)}%`;
       }
+
+      const binLabelsMap = {
+        '[0.3-0.4]': '30%–40% Win Odds',
+        '[0.4-0.5]': '40%–50% Win Odds',
+        '[0.5-0.6]': '50%–60% Win Odds',
+        '[0.6-0.7]': '60%–70% Win Odds',
+        '[0.7-0.8]': '70%–80% Win Odds'
+      };
 
       clearEl(els.calBinsList);
       (data.bins || []).forEach(bin => {
@@ -580,14 +588,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const left = document.createElement('span');
         left.className = 'font-bold';
-        left.textContent = `${bin.bin_label} (n=${bin.count}${lowN ? ' · low sample' : ''})`;
+        left.textContent = binLabelsMap[bin.bin_label] || bin.bin_label;
 
         const right = document.createElement('span');
         right.className = 'font-semibold';
         if (bin.count > 0) {
-          right.textContent = `Pred ${(bin.mean_predicted * 100).toFixed(1)}% vs Actual ${(bin.empirical_win_rate * 100).toFixed(1)}%`;
+          right.textContent = `Actual ${(bin.empirical_win_rate * 100).toFixed(1)}% (${bin.count} games)`;
         } else {
-          right.textContent = 'No samples';
+          right.textContent = 'No games yet';
         }
 
         row.appendChild(left);

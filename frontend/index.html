@@ -46,7 +46,7 @@
             </span>
           </div>
           <span class="text-[11px] font-semibold text-slate-500">
-            Skill-Neutral Matchup Estimate · 100K High-Ladder Battles
+            Deck Matchup Predictor · Trained on 100K Ladder Battles
           </span>
         </div>
       </div>
@@ -77,14 +77,14 @@
         ⚔️ Matchup Simulator
       </button>
       <button id="tab-btn-dashboard" type="button" class="font-royale text-xs sm:text-sm px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer">
-        📊 Player Dashboard &amp; Calibration
+        📊 Player Stats &amp; Win Accuracy
       </button>
     </div>
   </header>
 
   <!-- Sticky Demo Data Banner (shown whenever source === 'sample') -->
   <div id="demo-banner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2 text-xs font-bold text-center sticky top-[92px] z-30 shadow-sm">
-    <span>⚠️ Demo data: showing a sample player snapshot instead of live Supercell API results.</span>
+    <span>⚠️ Showing a sample pro player snapshot (not a live lookup).</span>
     <button id="demo-banner-dismiss" type="button" class="ml-3 underline text-amber-800 hover:text-amber-950 cursor-pointer">Dismiss</button>
   </div>
 
@@ -347,13 +347,13 @@
       <!-- Tag Search Bar -->
       <section class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h2 class="font-royale text-base md:text-lg text-slate-800 uppercase">Player Battle Audit</h2>
-          <span class="text-[11px] font-semibold text-slate-500">Skill-neutral &amp; equal-level deck matchup estimate</span>
+          <h2 class="font-royale text-base md:text-lg text-slate-800 uppercase">Player Battle Log</h2>
+          <span class="text-[11px] font-semibold text-slate-500">Assumes equal card levels</span>
         </div>
         <form id="player-search-form" class="flex items-center gap-2 flex-wrap">
           <input id="player-tag-input" type="text" placeholder="#2PP0U89" maxlength="16" class="flex-1 min-w-[180px] bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-800 uppercase focus:outline-none focus:border-crBlue" />
           <button id="player-search-btn" type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
-            🔍 Audit Player
+            🔍 Check Player
           </button>
           <button id="load-sample-pro-btn" type="button" class="font-royale text-xs sm:text-sm bg-amber-400 hover:bg-amber-500 text-amber-950 px-3.5 py-2 rounded-xl border border-amber-300 shadow-sm transition-all cursor-pointer">
             ⚡ Load Sample Pro
@@ -414,23 +414,23 @@
         <!-- Recent 1v1 Battle Log -->
         <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
-            <h3 class="font-royale text-base text-slate-800 uppercase">Recent 1v1 Audited Battles</h3>
+            <h3 class="font-royale text-base text-slate-800 uppercase">Recent 1v1 Battles</h3>
             <span id="dash-matches-count" class="text-xs font-bold text-slate-500"></span>
           </div>
           <div id="dash-battles-list" class="flex flex-col gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
         </section>
       </div>
 
-      <!-- Live Calibration Panel -->
+      <!-- Prediction Scoreboard Panel -->
       <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h3 class="font-royale text-base text-slate-800 uppercase">Live Calibration</h3>
-            <p class="text-[11px] font-semibold text-slate-500">Checked against recent 1v1 lookups (non-random sample; bins with n &lt; 20 are dimmed).</p>
+            <h3 class="font-royale text-base text-slate-800 uppercase">How Accurate Are Our Predictions?</h3>
+            <p class="text-[11px] font-semibold text-slate-500">Compares our predicted win odds against actual 1v1 results from searched players.</p>
           </div>
           <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
             <input id="cal-level-matched-toggle" type="checkbox" class="rounded border-slate-300" />
-            <span>Level-matched only (|ΔLvl| &le; 1.5)</span>
+            <span>Fair card levels only</span>
           </label>
         </div>
         <div id="cal-summary" class="text-xs font-bold text-slate-700"></div>
