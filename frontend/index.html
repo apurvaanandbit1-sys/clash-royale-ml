@@ -13,37 +13,9 @@
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN + External Config (CSP-safe) -->
+  <script src="js/tailwind-config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            crBlue: '#1d4ed8',
-            crBlueLight: '#3b82f6',
-            crRed: '#dc2626',
-            crRedLight: '#ef4444',
-            crGold: '#f59e0b',
-            crGoldLight: '#fbbf24',
-            crGoldDark: '#b45309',
-            crElixir: '#d946ef',
-            crEvo: '#9333ea',
-            arenaBg: '#f8f5ee',
-            arenaCard: '#ffffff',
-            arenaBorder: '#e2dacf',
-            arenaSubtle: '#f1ede3',
-            arenaText: '#1e293b',
-            arenaMuted: '#64748b'
-          },
-          fontFamily: {
-            royale: ['"Lilita One"', 'cursive', 'system-ui'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
 
   <!-- Clash Royale Custom Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
@@ -79,24 +51,46 @@
         </div>
       </div>
 
-      <!-- Header Actions: Coach Bot & Engine Badge -->
-      <div class="flex items-center gap-2.5">
-        <button id="open-coach-btn" class="font-royale text-xs sm:text-sm bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 active:scale-95 text-amber-950 font-black px-3.5 py-1.5 rounded-xl border border-amber-300 shadow-md flex items-center gap-1.5 transition-all cursor-pointer" title="Ask Coach Royale about card feasibility, swaps, and counters">
+      <!-- Header Actions: Coach Bot & Auth -->
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <button id="open-coach-btn" class="font-royale text-xs sm:text-sm bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 active:scale-95 text-amber-950 font-black px-3 py-1.5 rounded-xl border border-amber-300 shadow-md flex items-center gap-1.5 transition-all cursor-pointer" title="Ask Coach Royale about card feasibility, swaps, and counters">
           <span>💬</span>
           <span>DECK COACH</span>
-          <span class="text-[10px] bg-amber-600/20 px-1.5 py-0.5 rounded-full uppercase">AI Guide</span>
         </button>
 
-        <div class="hidden md:flex items-center gap-2 text-xs font-bold bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-xl shadow-inner">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Hybrid Engine</span>
+        <button id="auth-open-btn" class="font-royale text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-xl shadow-sm transition-all cursor-pointer">
+          Sign In / Register
+        </button>
+
+        <div id="auth-user-bar" class="hidden items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1 text-xs">
+          <span id="auth-user-email" dir="auto" class="font-bold text-slate-800 max-w-[140px] truncate"></span>
+          <button id="auth-link-tag-btn" type="button" class="text-[11px] font-bold text-crBlue hover:underline cursor-pointer">Link Tag</button>
+          <span class="text-slate-300">|</span>
+          <button id="auth-logout-btn" type="button" title="Clears local session token" class="text-[11px] font-bold text-slate-500 hover:text-red-600 cursor-pointer">Log Out</button>
         </div>
       </div>
     </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-4xl mx-auto mt-2 pt-2 border-t border-slate-100 flex items-center gap-2">
+      <button id="tab-btn-simulator" type="button" class="font-royale text-xs sm:text-sm px-3.5 py-1.5 rounded-xl bg-slate-800 text-white shadow-sm transition-all cursor-pointer">
+        ⚔️ Matchup Simulator
+      </button>
+      <button id="tab-btn-dashboard" type="button" class="font-royale text-xs sm:text-sm px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer">
+        📊 Player Dashboard &amp; Calibration
+      </button>
+    </div>
   </header>
+
+  <!-- Sticky Demo Data Banner (shown whenever source === 'sample') -->
+  <div id="demo-banner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2 text-xs font-bold text-center sticky top-[92px] z-30 shadow-sm">
+    <span>⚠️ Demo Data — showing sample player snapshot, not a live Supercell lookup.</span>
+    <button id="demo-banner-dismiss" type="button" class="ml-3 underline text-amber-800 hover:text-amber-950 cursor-pointer">Dismiss</button>
+  </div>
 
   <!-- Main Container -->
   <main class="max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 md:py-6 flex flex-col gap-4 flex-1">
+    <div id="panel-simulator" class="flex flex-col gap-4">
 
     <!-- Quick Meta Matchups Shortcuts Bar -->
     <div class="bg-white/80 border border-slate-200 rounded-xl p-2.5 shadow-sm flex items-center justify-between flex-wrap gap-2">
@@ -138,7 +132,16 @@
                 CURRENTLY EDITING
               </span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <!-- Saved Decks (visible when signed in) -->
+              <div id="player-saved-controls" class="hidden items-center gap-1.5">
+                <select id="player-saved-select" class="font-royale text-xs bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-lg px-2 py-1 cursor-pointer">
+                  <option value="" disabled selected>💾 Saved...</option>
+                </select>
+                <button id="player-save-btn" type="button" class="font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg transition-all cursor-pointer">
+                  Save
+                </button>
+              </div>
               <!-- Famous Deck Preset Dropdown -->
               <select id="player-preset-select" class="preset-dropdown font-royale text-xs bg-blue-50 hover:bg-blue-100 border border-blue-300 text-blue-900 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer shadow-sm transition-all" title="Load a famous meta archetype deck">
                 <option value="" disabled selected>⚡ Famous Decks...</option>
@@ -196,7 +199,16 @@
                 CLICK TO EDIT
               </span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <!-- Saved Decks (visible when signed in) -->
+              <div id="opponent-saved-controls" class="hidden items-center gap-1.5">
+                <select id="opponent-saved-select" class="font-royale text-xs bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-lg px-2 py-1 cursor-pointer">
+                  <option value="" disabled selected>💾 Saved...</option>
+                </select>
+                <button id="opponent-save-btn" type="button" class="font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg transition-all cursor-pointer">
+                  Save
+                </button>
+              </div>
               <!-- Famous Deck Preset Dropdown -->
               <select id="opponent-preset-select" class="preset-dropdown font-royale text-xs bg-red-50 hover:bg-red-100 border border-red-300 text-red-900 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-red-400 cursor-pointer shadow-sm transition-all" title="Load a famous meta archetype deck">
                 <option value="" disabled selected>⚡ Famous Decks...</option>
@@ -326,6 +338,131 @@
         <!-- Injected dynamically via app.js -->
       </div>
     </section>
+    </div> <!-- /#panel-simulator -->
+
+    <!-- ========================================== -->
+    <!-- TAB 2: PLAYER DASHBOARD & LIVE CALIBRATION -->
+    <!-- ========================================== -->
+    <div id="panel-dashboard" class="hidden flex-col gap-4">
+      <!-- Tag Search Bar -->
+      <section class="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="font-royale text-base md:text-lg text-slate-800 uppercase">Player Battle Audit</h2>
+          <span class="text-[11px] font-semibold text-slate-500">Skill-neutral &amp; equal-level deck matchup estimate</span>
+        </div>
+        <form id="player-search-form" class="flex items-center gap-2 flex-wrap">
+          <input id="player-tag-input" type="text" placeholder="#2PP0U89" maxlength="16" class="flex-1 min-w-[180px] bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-800 uppercase focus:outline-none focus:border-crBlue" />
+          <button id="player-search-btn" type="submit" class="font-royale text-xs sm:text-sm bg-crBlue hover:bg-blue-700 text-white px-4 py-2 rounded-xl shadow-sm transition-all cursor-pointer">
+            🔍 Audit Player
+          </button>
+          <button id="load-sample-pro-btn" type="button" class="font-royale text-xs sm:text-sm bg-amber-400 hover:bg-amber-500 text-amber-950 px-3.5 py-2 rounded-xl border border-amber-300 shadow-sm transition-all cursor-pointer">
+            ⚡ Load Sample Pro
+          </button>
+        </form>
+        <div id="player-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl px-3 py-2"></div>
+      </section>
+
+      <!-- Player Summary + Model vs Reality -->
+      <div id="player-results-area" class="hidden flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h3 id="dash-player-name" dir="auto" class="font-royale text-lg text-slate-800 break-words"></h3>
+                <p class="text-xs font-bold text-slate-500"><span id="dash-player-tag"></span> · <span id="dash-player-clan" dir="auto" class="break-words"></span></p>
+              </div>
+              <span id="dash-profile-source" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 shrink-0"></span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-2.5 border border-slate-100 text-xs">
+              <div><div class="text-slate-400 font-bold">Trophies</div><div id="dash-trophies" class="font-royale text-sm text-amber-600"></div></div>
+              <div><div class="text-slate-400 font-bold">Best</div><div id="dash-best-trophies" class="font-royale text-sm text-slate-700"></div></div>
+              <div><div class="text-slate-400 font-bold">W / L</div><div id="dash-wl" class="font-royale text-sm text-slate-700"></div></div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Current Deck</div>
+              <div id="dash-current-deck" class="grid grid-cols-8 gap-1"></div>
+            </div>
+          </section>
+
+          <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-royale text-base text-slate-800 uppercase">Model vs. Reality</h3>
+              <span id="dash-battles-source" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700"></span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-blue-50 border border-blue-100 rounded-xl p-2.5">
+                <div class="text-blue-700 font-bold">Actual Win Rate</div>
+                <div id="dash-actual-wr" class="font-royale text-lg text-blue-900"></div>
+              </div>
+              <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5">
+                <div class="text-amber-700 font-bold">Expected Win Rate</div>
+                <div id="dash-expected-wr" class="font-royale text-lg text-amber-900"></div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5">
+                <div class="text-emerald-700 font-bold">Upset Wins (&lt;42%)</div>
+                <div id="dash-upsets" class="font-royale text-base text-emerald-900"></div>
+              </div>
+              <div class="bg-rose-50 border border-rose-100 rounded-xl p-2.5">
+                <div class="text-rose-700 font-bold">Tough Losses (&gt;58%)</div>
+                <div id="dash-tough-losses" class="font-royale text-base text-rose-900"></div>
+              </div>
+            </div>
+            <div id="dash-assumption-note" class="text-[11px] font-semibold text-slate-500"></div>
+          </section>
+        </div>
+
+        <!-- Recent 1v1 Battle Log -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-royale text-base text-slate-800 uppercase">Recent 1v1 Audited Battles</h3>
+            <span id="dash-matches-count" class="text-xs font-bold text-slate-500"></span>
+          </div>
+          <div id="dash-battles-list" class="flex flex-col gap-2 max-h-[420px] overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+
+      <!-- Live Calibration Panel -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="font-royale text-base text-slate-800 uppercase">Live Production Calibration</h3>
+            <p class="text-[11px] font-semibold text-slate-500">Audited unseen ladder lookups (non-random player sample; bins with n &lt; 20 are dimmed).</p>
+          </div>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+            <input id="cal-level-matched-toggle" type="checkbox" class="rounded border-slate-300" />
+            <span>Level-matched only (|ΔLvl| &le; 1.5)</span>
+          </label>
+        </div>
+        <div id="cal-summary" class="text-xs font-bold text-slate-700"></div>
+        <div id="cal-empty-state" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-semibold text-slate-600"></div>
+        <div id="cal-bins-list" class="flex flex-col gap-1.5"></div>
+      </section>
+    </div> <!-- /#panel-dashboard -->
+
+    <!-- ========================================== -->
+    <!-- AUTH MODAL (SIGN IN / REGISTER / LINK TAG) -->
+    <!-- ========================================== -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="bg-white border-2 border-slate-200 w-full max-w-md rounded-2xl shadow-2xl p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h3 id="auth-modal-title" class="font-royale text-lg text-slate-800 uppercase">Sign In</h3>
+          <button id="auth-close-btn" type="button" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-black text-slate-700 cursor-pointer">✕</button>
+        </div>
+        <div id="auth-mode-tabs" class="flex gap-2">
+          <button id="auth-tab-login" type="button" class="flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-800 text-white cursor-pointer">Sign In</button>
+          <button id="auth-tab-register" type="button" class="flex-1 font-royale text-xs py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">Register</button>
+        </div>
+        <div id="auth-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl px-3 py-2"></div>
+        <form id="auth-form" class="flex flex-col gap-2.5">
+          <input id="auth-email-input" type="email" placeholder="Email address" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
+          <input id="auth-password-input" type="password" placeholder="Password (6-64 chars)" minlength="6" maxlength="64" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
+          <input id="auth-tag-input" type="text" placeholder="Optional CR Tag (e.g. #2PP0U89)" maxlength="16" class="hidden bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 uppercase" />
+          <button id="auth-submit-btn" type="submit" class="font-royale text-sm bg-crBlue hover:bg-blue-700 text-white py-2 rounded-xl shadow-sm transition-all cursor-pointer">
+            Continue
+          </button>
+        </form>
+      </div>
+    </div>
 
     <!-- ========================================== -->
     <!-- COACH ROYALE CHATBOT MODAL (AI GUIDE)     -->
@@ -391,5 +528,6 @@
   </main>
 
   <script src="js/app.js"></script>
+  <script src="js/v2.js"></script>
 </body>
 </html>

@@ -902,4 +902,38 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/\n\n/g, '<div class="h-1.5"></div>')
       .replace(/\n/g, '<br>');
   }
+
+  // Public bridge for v2 Dashboard & Saved Decks
+  window.RoyaleSimulator = {
+    hasCard: (cid) => state.allCards.some(c => Number(c.id) === Number(cid)),
+    getCard: (cid) => state.allCards.find(c => Number(c.id) === Number(cid)) || null,
+    getDeckPayload: (side) => {
+      const deck = side === 'player' ? state.playerDeck : state.opponentDeck;
+      const evos = side === 'player' ? state.p1Evos : state.p2Evos;
+      return {
+        card_ids: deck.map(c => Number(c.id)),
+        evo_ids: Array.from(evos).map(Number)
+      };
+    },
+    loadSingleDeck: (side, cardIds, evoIds = []) => {
+      const cards = cardIds.map(id => state.allCards.find(c => Number(c.id) === Number(id))).filter(Boolean);
+      if (cards.length !== 8) return false;
+      if (side === 'player') {
+        state.playerDeck = cards;
+        state.p1Evos = new Set(evoIds.map(Number));
+        renderDeck('player');
+      } else {
+        state.opponentDeck = cards;
+        state.p2Evos = new Set(evoIds.map(Number));
+        renderDeck('opponent');
+      }
+      updateBattleButtonState();
+      return true;
+    },
+    loadMatchupAndPredict: (p1Ids, p1Evos, p2Ids, p2Evos) => {
+      const ok1 = window.RoyaleSimulator.loadSingleDeck('player', p1Ids, p1Evos);
+      const ok2 = window.RoyaleSimulator.loadSingleDeck('opponent', p2Ids, p2Evos);
+      if (ok1 && ok2) runPrediction();
+    }
+  };
 });

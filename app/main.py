@@ -1,10 +1,11 @@
 import json
+import os
 from datetime import datetime, timezone
 import numpy as np
 import onnxruntime as ort
 from pathlib import Path
 from typing import List, Dict, Optional, Any
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -36,6 +37,21 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self' https://cdn.tailwindcss.com; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; "
+        "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; "
+        "img-src 'self' data: https:; "
+        "connect-src 'self'"
+    )
+    return response
 
 # Global runtime state
 onnx_session: Optional[ort.InferenceSession] = None
@@ -360,16 +376,32 @@ def coach_chat(req: CoachRequest):
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "onnx_model_loaded": onnx_session is not None}
+    loaded = onnx_session is not None
+    default_mode = "live" if os.getenv("CR_API_KEY", "").strip() else "sample"
+    return {
+        "status": "ok",
+        "onnx_model_loaded": loaded,
+        "model_loaded": loaded,
+        "default_source_mode": default_mode,
+    }
 
 
 COMPETITIVE_1V1_MODES = {"PvP", "pathOfLegend", "trail", "tournament"}
 
 
+def _avg_normalized_level(cards: List[Dict[str, Any]]) -> Optional[float]:
+    lvls = []
+    for c in cards:
+        if "level" in c:
+            max_lvl = c.get("maxLevel", 14)
+            lvls.append(14 - (max_lvl - c["level"]))
+    return (sum(lvls) / len(lvls)) if lvls else None
+
+
 @app.get("/api/player/{tag}")
 def get_player_profile(tag: str):
     try:
-        profile, norm_tag, source = fetch_player_profile(tag)
+        profile, norm_tag, source, fetched_at, age_seconds = fetch_player_profile(tag)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     except LookupError as exc:
@@ -398,13 +430,15 @@ def get_player_profile(tag: str):
         "clan": profile.get("clan"),
         "currentDeck": mapped_deck,
         "source": source,
+        "fetched_at": fetched_at,
+        "age_seconds": age_seconds,
     }
 
 
 @app.get("/api/player/{tag}/battles")
 def get_player_battles(tag: str):
     try:
-        raw_battles, norm_tag, source = fetch_player_battles(tag)
+        raw_battles, norm_tag, source, fetched_at, age_seconds = fetch_player_battles(tag)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     except LookupError as exc:
@@ -412,9 +446,13 @@ def get_player_battles(tag: str):
 
     audited_battles = []
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    should_persist = source != "sample"
 
-    init_db()
-    conn = get_db()
+    conn = None
+    if should_persist:
+        init_db()
+        conn = get_db()
+
     try:
         for b in raw_battles:
             mode = b.get("type", "")
@@ -433,6 +471,14 @@ def get_player_battles(tag: str):
             p1_evos = [int(c["id"]) for c in p1_cards if c.get("evolutionLevel", 0) > 0]
             p2_evos = [int(c["id"]) for c in p2_cards if c.get("evolutionLevel", 0) > 0]
 
+            p1_avg_lvl = _avg_normalized_level(p1_cards)
+            p2_avg_lvl = _avg_normalized_level(p2_cards)
+            level_gap = (
+                round(abs(p1_avg_lvl - p2_avg_lvl), 3)
+                if (p1_avg_lvl is not None and p2_avg_lvl is not None)
+                else None
+            )
+
             prob, _p1_comp, _p2_comp, insights = _predict_matchup_details(
                 p1_ids, p2_ids, p1_evos, p2_evos, trophy_diff=0.0
             )
@@ -441,26 +487,28 @@ def get_player_battles(tag: str):
             result = "win" if p_crowns > o_crowns else ("loss" if p_crowns < o_crowns else "draw")
             battle_time = b.get("battleTime", "")
 
-            conn.execute(
-                """
-                INSERT OR IGNORE INTO battle_audits (
-                    player_tag, battle_time, game_mode, result,
-                    player_deck_json, opponent_deck_json,
-                    predicted_win_prob, model_version, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    norm_tag,
-                    battle_time,
-                    mode,
-                    result,
-                    json.dumps(p1_ids),
-                    json.dumps(p2_ids),
-                    prob,
-                    "v1.1-dl3-hybrid",
-                    now_iso,
-                ),
-            )
+            if should_persist and conn is not None:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO battle_audits (
+                        player_tag, battle_time, game_mode, result,
+                        player_deck_json, opponent_deck_json,
+                        predicted_win_prob, level_gap, model_version, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        norm_tag,
+                        battle_time,
+                        mode,
+                        result,
+                        json.dumps(p1_ids),
+                        json.dumps(p2_ids),
+                        prob,
+                        level_gap,
+                        "v1.1-dl3-hybrid",
+                        now_iso,
+                    ),
+                )
 
             audited_battles.append({
                 "battle_time": battle_time,
@@ -472,13 +520,16 @@ def get_player_battles(tag: str):
                 "opponent_deck": p2_ids,
                 "player_evos": p1_evos,
                 "opponent_evos": p2_evos,
+                "level_gap": level_gap,
                 "predicted_win_prob": round(prob, 4),
                 "categorical_band": get_categorical_band(prob),
                 "top_insight": insights[0] if insights else "",
             })
-        conn.commit()
+        if conn is not None:
+            conn.commit()
     finally:
-        conn.close()
+        if conn is not None:
+            conn.close()
 
     n = len(audited_battles)
     wins = sum(1 for x in audited_battles if x["result"] == "win")
@@ -491,6 +542,8 @@ def get_player_battles(tag: str):
     return {
         "player_tag": norm_tag,
         "source": source,
+        "fetched_at": fetched_at,
+        "age_seconds": age_seconds,
         "assumption_note": "Skill-neutral & equal-level deck matchup estimate",
         "matches_analyzed": n,
         "wins": wins,
@@ -504,13 +557,14 @@ def get_player_battles(tag: str):
 
 
 @app.get("/api/calibration")
-def get_live_calibration():
+def get_live_calibration(level_matched_only: bool = Query(False)):
     init_db()
     conn = get_db()
     try:
-        rows = conn.execute(
-            "SELECT result, predicted_win_prob FROM battle_audits WHERE result IN ('win', 'loss')"
-        ).fetchall()
+        sql = "SELECT result, predicted_win_prob FROM battle_audits WHERE result IN ('win', 'loss')"
+        if level_matched_only:
+            sql += " AND (level_gap IS NULL OR level_gap <= 1.5)"
+        rows = conn.execute(sql).fetchall()
     finally:
         conn.close()
 
@@ -518,6 +572,7 @@ def get_live_calibration():
     if total == 0:
         return {
             "total_audited_battles": 0,
+            "level_matched_only": level_matched_only,
             "overall_brier_score": None,
             "overall_accuracy": None,
             "bins": [
@@ -557,6 +612,7 @@ def get_live_calibration():
 
     return {
         "total_audited_battles": total,
+        "level_matched_only": level_matched_only,
         "overall_brier_score": round(brier, 4),
         "overall_accuracy": round(acc, 4),
         "bins": bins_out,
