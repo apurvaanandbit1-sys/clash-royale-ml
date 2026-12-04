@@ -20,7 +20,7 @@
   <!-- Clash Royale Custom Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-arenaBg text-arenaText font-sans min-h-screen flex flex-col antialiased selection:bg-crGold selection:text-white">
+<body class="bg-arenaBg text-arenaText font-sans min-h-screen flex flex-col antialiased selection:bg-yellow-300 selection:text-slate-900">
 
   <!-- Loading Spinner Overlay -->
   <div id="loading-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden z-50 flex-col items-center justify-center gap-3">
@@ -352,7 +352,7 @@
         </div>
         <form id="player-search-form" class="flex items-center gap-2 flex-wrap">
           <input id="player-tag-input" type="text" placeholder="#2PP0U89" maxlength="16" class="flex-1 min-w-[180px] bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-800 uppercase focus:outline-none focus:border-crBlue" />
-          <button id="player-search-btn" type="submit" class="font-royale text-xs sm:text-sm bg-crBlue hover:bg-blue-700 text-white px-4 py-2 rounded-xl shadow-sm transition-all cursor-pointer">
+          <button id="player-search-btn" type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
             🔍 Audit Player
           </button>
           <button id="load-sample-pro-btn" type="button" class="font-royale text-xs sm:text-sm bg-amber-400 hover:bg-amber-500 text-amber-950 px-3.5 py-2 rounded-xl border border-amber-300 shadow-sm transition-all cursor-pointer">
@@ -457,7 +457,7 @@
           <input id="auth-email-input" type="email" placeholder="Email address" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
           <input id="auth-password-input" type="password" placeholder="Password (6-64 chars)" minlength="6" maxlength="64" required class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800" />
           <input id="auth-tag-input" type="text" placeholder="Optional CR Tag (e.g. #2PP0U89)" maxlength="16" class="hidden bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 uppercase" />
-          <button id="auth-submit-btn" type="submit" class="font-royale text-sm bg-crBlue hover:bg-blue-700 text-white py-2 rounded-xl shadow-sm transition-all cursor-pointer">
+          <button id="auth-submit-btn" type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
             Continue
           </button>
         </form>

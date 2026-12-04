@@ -48,6 +48,11 @@
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
+::selection {
+  background-color: #fde047;
+  color: #0f172a;
+}
+
 body {
   background-color: var(--bg-page);
   color: var(--text-main);
