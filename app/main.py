@@ -487,6 +487,13 @@ def get_player_battles(tag: str):
             result = "win" if p_crowns > o_crowns else ("loss" if p_crowns < o_crowns else "draw")
             battle_time = b.get("battleTime", "")
 
+            if result == "win":
+                verdict_tag = "UPSET_WIN" if prob < 0.42 else "EXPECTED_WIN"
+            elif result == "loss":
+                verdict_tag = "TOUGH_LOSS" if prob > 0.58 else "EXPECTED_LOSS"
+            else:
+                verdict_tag = "DRAW"
+
             if should_persist and conn is not None:
                 conn.execute(
                     """
@@ -523,6 +530,7 @@ def get_player_battles(tag: str):
                 "level_gap": level_gap,
                 "predicted_win_prob": round(prob, 4),
                 "categorical_band": get_categorical_band(prob),
+                "verdict_tag": verdict_tag,
                 "top_insight": insights[0] if insights else "",
             })
         if conn is not None:

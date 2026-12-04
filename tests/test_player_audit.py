@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(PROJECT_ROOT))
 
-from app.database import get_db
+from app.database import get_db, init_db
 from app.main import app
 from app.supercell_client import (
     CACHE_FRESH_TTL_SECONDS,
@@ -89,6 +89,7 @@ class TestPlayerAuditAndCalibration(unittest.TestCase):
             self.assertEqual(r2.status_code, 200)
             self.assertEqual(r2.json()["source"], "cached")
 
+        init_db()
         conn = get_db()
         try:
             row_count = conn.execute("SELECT COUNT(*) FROM battle_audits").fetchone()[0]
@@ -139,6 +140,7 @@ class TestPlayerAuditAndCalibration(unittest.TestCase):
         self.assertEqual(r_empty.json()["total_audited_battles"], 0)
 
         # Seed known battle_audits rows
+        init_db()
         conn = get_db()
         try:
             seed_rows = [
@@ -173,6 +175,65 @@ class TestPlayerAuditAndCalibration(unittest.TestCase):
         self.assertEqual(bins_by_label["[0.3-0.4]"]["empirical_win_rate"], 0.0)
         self.assertEqual(bins_by_label["[0.6-0.7]"]["count"], 1)
         self.assertEqual(bins_by_label["[0.6-0.7]"]["empirical_win_rate"], 1.0)
+
+    def test_sample_does_not_pollute_db_metadata_health_and_security_headers(self):
+        # Health & security headers
+        r_health = self.client.get("/health")
+        self.assertEqual(r_health.status_code, 200)
+        h = r_health.json()
+        self.assertEqual(h["status"], "ok")
+        self.assertTrue(h["model_loaded"])
+        self.assertEqual(h["default_source_mode"], "sample")
+        self.assertEqual(r_health.headers.get("x-content-type-options"), "nosniff")
+        self.assertIn("default-src 'self'", r_health.headers.get("content-security-policy", ""))
+
+        # Sample player & battles must include fetched_at + age_seconds and NOT write to battle_audits
+        r_prof = self.client.get("/api/player/2PP0U89")
+        self.assertEqual(r_prof.status_code, 200)
+        self.assertEqual(r_prof.json()["source"], "sample")
+        self.assertIn("fetched_at", r_prof.json())
+        self.assertIn("age_seconds", r_prof.json())
+
+        r_bat = self.client.get("/api/player/2PP0U89/battles")
+        self.assertEqual(r_bat.status_code, 200)
+        b_data = r_bat.json()
+        self.assertEqual(b_data["source"], "sample")
+        self.assertIn("fetched_at", b_data)
+        self.assertIn("age_seconds", b_data)
+        self.assertEqual(b_data["matches_analyzed"], 20)
+        for battle in b_data["battles"]:
+            self.assertIn(
+                battle["verdict_tag"],
+                {"UPSET_WIN", "EXPECTED_WIN", "TOUGH_LOSS", "EXPECTED_LOSS", "DRAW"},
+            )
+            self.assertGreaterEqual(battle["predicted_win_prob"], 0.0)
+            self.assertLessEqual(battle["predicted_win_prob"], 1.0)
+
+        init_db()
+        conn = get_db()
+        try:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM battle_audits").fetchone()[0], 0)
+            # Test level_matched_only filter in /api/calibration
+            conn.execute(
+                """
+                INSERT INTO battle_audits (
+                    player_tag, battle_time, game_mode, result,
+                    player_deck_json, opponent_deck_json,
+                    predicted_win_prob, level_gap, model_version, created_at
+                ) VALUES
+                ('#2PP0U89', '20261203T100000.000Z', 'PvP', 'win', '[]', '[]', 0.65, 0.5, 'v1.1-dl3-hybrid', '2026-12-03T10:00:00Z'),
+                ('#2PP0U89', '20261203T100500.000Z', 'PvP', 'loss', '[]', '[]', 0.65, 3.0, 'v1.1-dl3-hybrid', '2026-12-03T10:05:00Z')
+                """
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+        self.assertEqual(self.client.get("/api/calibration").json()["total_audited_battles"], 2)
+        r_lvl = self.client.get("/api/calibration?level_matched_only=true")
+        self.assertEqual(r_lvl.status_code, 200)
+        self.assertTrue(r_lvl.json()["level_matched_only"])
+        self.assertEqual(r_lvl.json()["total_audited_battles"], 1)
 
 
 if __name__ == "__main__":
