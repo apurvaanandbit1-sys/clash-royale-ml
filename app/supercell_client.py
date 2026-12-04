@@ -10,6 +10,7 @@ import os
 import re
 import time
 from collections import OrderedDict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 from urllib.parse import quote
@@ -47,19 +48,25 @@ def normalize_player_tag(raw_tag: str) -> str:
     return f"#{cleaned}"
 
 
+def _iso_from_age(age_seconds: float) -> str:
+    ts = time.time() - max(0.0, age_seconds)
+    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _load_sample_data() -> Dict[str, Any]:
     with open(SAMPLE_PLAYER_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def _get_cached(key: Tuple[str, str]) -> Tuple[Any | None, bool]:
-    """Returns (payload, is_fresh) from cache, or (None, False) if absent."""
+def _get_cached(key: Tuple[str, str]) -> Tuple[Any | None, bool, float]:
+    """Returns (payload, is_fresh, age_seconds) from cache, or (None, False, 0.0)."""
     if key not in _cache:
-        return None, False
+        return None, False, 0.0
     ts, payload = _cache[key]
     _cache.move_to_end(key)
-    is_fresh = (time.monotonic() - ts) <= CACHE_FRESH_TTL_SECONDS
-    return payload, is_fresh
+    age = max(0.0, time.monotonic() - ts)
+    is_fresh = age <= CACHE_FRESH_TTL_SECONDS
+    return payload, is_fresh, round(age, 2)
 
 
 def _set_cached(key: Tuple[str, str], payload: Any) -> None:
@@ -73,24 +80,25 @@ def _fetch_from_supercell(
     kind: str,
     normalized_tag: str,
     endpoint_suffix: str,
-) -> Tuple[Any, str]:
+) -> Tuple[Any, str, str, float]:
     """
     Fetches player profile or battlelog with TTL cache + stale-on-error + sample fallback.
-    Returns (payload, source) where source is 'live' | 'cached' | 'sample'.
+    Returns (payload, source, fetched_at_iso, age_seconds).
     """
     cache_key = (kind, normalized_tag)
-    cached_payload, is_fresh = _get_cached(cache_key)
+    cached_payload, is_fresh, age_seconds = _get_cached(cache_key)
     if cached_payload is not None and is_fresh:
-        return cached_payload, "cached"
+        return cached_payload, "cached", _iso_from_age(age_seconds), age_seconds
 
     api_key = os.getenv("CR_API_KEY", "").strip()
     base_url = os.getenv("CR_API_BASE_URL", "https://api.clashroyale.com/v1").rstrip("/")
 
     if not api_key:
         if cached_payload is not None:
-            return cached_payload, "cached"
+            return cached_payload, "cached", _iso_from_age(age_seconds), age_seconds
         sample = _load_sample_data()
-        return (sample["profile"] if kind == "profile" else sample["battles"]), "sample"
+        payload = sample["profile"] if kind == "profile" else sample["battles"]
+        return payload, "sample", _iso_from_age(0.0), 0.0
 
     encoded_tag = quote(normalized_tag, safe="")
     url = f"{base_url}/players/{encoded_tag}{endpoint_suffix}"
@@ -101,30 +109,31 @@ def _fetch_from_supercell(
         if resp.status_code == 200:
             data = resp.json()
             _set_cached(cache_key, data)
-            return data, "live"
+            return data, "live", _iso_from_age(0.0), 0.0
         if resp.status_code == 404:
             raise LookupError(f"Player {normalized_tag} not found on Supercell API.")
-        # 403 / 429 / 5xx -> fall back to stale cache if available, else sample
         if cached_payload is not None:
-            return cached_payload, "cached"
+            return cached_payload, "cached", _iso_from_age(age_seconds), age_seconds
         sample = _load_sample_data()
-        return (sample["profile"] if kind == "profile" else sample["battles"]), "sample"
+        payload = sample["profile"] if kind == "profile" else sample["battles"]
+        return payload, "sample", _iso_from_age(0.0), 0.0
     except httpx.HTTPError:
         if cached_payload is not None:
-            return cached_payload, "cached"
+            return cached_payload, "cached", _iso_from_age(age_seconds), age_seconds
         sample = _load_sample_data()
-        return (sample["profile"] if kind == "profile" else sample["battles"]), "sample"
+        payload = sample["profile"] if kind == "profile" else sample["battles"]
+        return payload, "sample", _iso_from_age(0.0), 0.0
 
 
-def fetch_player_profile(raw_tag: str) -> Tuple[Dict[str, Any], str, str]:
-    """Returns (profile_dict, normalized_tag, source)."""
+def fetch_player_profile(raw_tag: str) -> Tuple[Dict[str, Any], str, str, str, float]:
+    """Returns (profile_dict, normalized_tag, source, fetched_at, age_seconds)."""
     norm_tag = normalize_player_tag(raw_tag)
-    data, source = _fetch_from_supercell("profile", norm_tag, "")
-    return data, norm_tag, source
+    data, source, fetched_at, age_seconds = _fetch_from_supercell("profile", norm_tag, "")
+    return data, norm_tag, source, fetched_at, age_seconds
 
 
-def fetch_player_battles(raw_tag: str) -> Tuple[List[Dict[str, Any]], str, str]:
-    """Returns (battles_list, normalized_tag, source)."""
+def fetch_player_battles(raw_tag: str) -> Tuple[List[Dict[str, Any]], str, str, str, float]:
+    """Returns (battles_list, normalized_tag, source, fetched_at, age_seconds)."""
     norm_tag = normalize_player_tag(raw_tag)
-    data, source = _fetch_from_supercell("battles", norm_tag, "/battlelog")
-    return data, norm_tag, source
+    data, source, fetched_at, age_seconds = _fetch_from_supercell("battles", norm_tag, "/battlelog")
+    return data, norm_tag, source, fetched_at, age_seconds

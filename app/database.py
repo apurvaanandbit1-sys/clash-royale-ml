@@ -63,12 +63,17 @@ def init_db() -> None:
                 player_deck_json TEXT NOT NULL,
                 opponent_deck_json TEXT NOT NULL,
                 predicted_win_prob REAL NOT NULL,
+                level_gap REAL NULL,
                 model_version TEXT NOT NULL DEFAULT 'v1.1-dl3-hybrid',
                 created_at TEXT NOT NULL,
                 UNIQUE(player_tag, battle_time)
             );
             """
         )
+        # Safe migration for existing databases created before level_gap was added
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(battle_audits)").fetchall()}
+        if "level_gap" not in cols:
+            conn.execute("ALTER TABLE battle_audits ADD COLUMN level_gap REAL NULL")
         conn.commit()
     finally:
         conn.close()
