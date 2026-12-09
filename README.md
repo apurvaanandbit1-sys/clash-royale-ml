@@ -65,14 +65,21 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 Open `http://127.0.0.1:8000` for the web UI, or `http://127.0.0.1:8000/docs` for the OpenAPI docs.
 
-### Run Tests & Training
+### Running the tests
+
+The unit tests require `requirements-dev.txt` (not only `requirements.txt`):
 
 ```bash
-# Run unit tests
-python -m unittest discover tests -v
-
-# Optional: install dev/training dependencies and run training / ONNX export
 pip install -r requirements-dev.txt
+python -m unittest discover tests -v
+```
+
+### Reproducing the results
+
+The raw match database (`data/clashroyale.db`) is not included in the repository. Saved evaluation outputs (including the **100,542** matches, Logistic Regression ROC-AUC **0.6086**, and final DL-3 ROC-AUC **0.6394**) are preserved in [`notebooks/01_experiments_and_evaluation.ipynb`](notebooks/01_experiments_and_evaluation.ipynb).
+
+```bash
+# Optional: re-run training / ONNX export if you have data/clashroyale.db
 python -m ml.train --db data/clashroyale.db --epochs 6
 python -m ml.export_onnx
 ```
